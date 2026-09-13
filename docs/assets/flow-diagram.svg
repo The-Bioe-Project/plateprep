@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#176578"/>
+    </marker>
+    <marker id="arrowLight" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#84BFCC"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FBF9F5"/>
+
+  <!-- title -->
+  <text x="60" y="56" font-size="26" font-weight="700" fill="#0A2F3A">PlatePrep — how the information flows</text>
+  <text x="60" y="82" font-size="15" fill="#5A6E70">From field photographs to annotation-ready imagery, entirely in the browser</text>
+
+  <!-- INPUT -->
+  <rect x="60" y="150" width="200" height="150" rx="10" fill="#FFFFFF" stroke="#EAE4D7" stroke-width="2"/>
+  <text x="80" y="182" font-size="11" letter-spacing="1.6" fill="#176578" font-weight="700">INPUT</text>
+  <text x="80" y="212" font-size="17" font-weight="700" fill="#1B2A2C">Campaign</text>
+  <text x="80" y="234" font-size="17" font-weight="700" fill="#1B2A2C">photographs</text>
+  <text x="80" y="262" font-size="13" fill="#5A6E70">JPG / PNG on disk</text>
+  <text x="80" y="282" font-size="13" fill="#5A6E70">EXIF · date · camera · GPS</text>
+
+  <!-- weather -->
+  <rect x="60" y="360" width="200" height="86" rx="10" fill="#EFF7F9" stroke="#B7DAE2" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="80" y="390" font-size="13" font-weight="700" fill="#12505F">Open-Meteo</text>
+  <text x="80" y="410" font-size="12" fill="#5A6E70">optional weather lookup —</text>
+  <text x="80" y="428" font-size="12" fill="#5A6E70">the only external call</text>
+  <path d="M 160 360 L 160 312" stroke="#84BFCC" stroke-width="2" fill="none" marker-end="url(#arrowLight)"/>
+
+  <!-- arrow in -->
+  <path d="M 262 225 L 306 225" stroke="#176578" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- PROCESS -->
+  <rect x="315" y="130" width="430" height="316" rx="14" fill="#0A2F3A"/>
+  <text x="343" y="170" font-size="11" letter-spacing="1.6" fill="#84BFCC" font-weight="700">IN THE BROWSER · SINGLE HTML FILE</text>
+  <text x="343" y="200" font-size="19" font-weight="700" fill="#FFFFFF">PlatePrep</text>
+
+  <g font-size="14" fill="#DCEEF2">
+    <rect x="343" y="220" width="374" height="34" rx="6" fill="#12505F"/>
+    <text x="359" y="242"><tspan font-weight="700" fill="#FFFFFF">1 · Set up</tspan>  campaign metadata, plates, scale</text>
+    <rect x="343" y="262" width="374" height="34" rx="6" fill="#12505F"/>
+    <text x="359" y="284"><tspan font-weight="700" fill="#FFFFFF">2 · Triage</tspan>  group the photographs by plate</text>
+    <rect x="343" y="304" width="374" height="34" rx="6" fill="#12505F"/>
+    <text x="359" y="326"><tspan font-weight="700" fill="#FFFFFF">3 · Selection</tspan>  choose what to crop</text>
+    <rect x="343" y="346" width="374" height="34" rx="6" fill="#176578"/>
+    <text x="359" y="368"><tspan font-weight="700" fill="#FFFFFF">4 · Crop</tspan>  four corners → homography</text>
+    <rect x="343" y="388" width="374" height="34" rx="6" fill="#12505F"/>
+    <text x="359" y="410"><tspan font-weight="700" fill="#FFFFFF">5 · Finish</tspan>  write the output folder</text>
+  </g>
+
+  <!-- arrow out -->
+  <path d="M 750 288 L 794 288" stroke="#176578" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- OUTPUT -->
+  <rect x="803" y="130" width="337" height="316" rx="12" fill="#FFFFFF" stroke="#EAE4D7" stroke-width="2"/>
+  <text x="827" y="166" font-size="11" letter-spacing="1.6" fill="#176578" font-weight="700">OUTPUT FOLDER</text>
+
+  <g font-size="13">
+    <rect x="827" y="182" width="289" height="46" rx="6" fill="#EFF7F9"/>
+    <text x="843" y="202" font-weight="700" fill="#1B2A2C">Plate##_T?_…​.JPG</text>
+    <text x="843" y="220" fill="#5A6E70">rectified crops · scale in the JFIF header</text>
+
+    <rect x="827" y="236" width="289" height="46" rx="6" fill="#EFF7F9"/>
+    <text x="843" y="256" font-weight="700" fill="#1B2A2C">metadata_coralnet.csv</text>
+    <text x="843" y="274" fill="#5A6E70">one record per image, ready to import</text>
+
+    <rect x="827" y="290" width="289" height="46" rx="6" fill="#EFF7F9"/>
+    <text x="843" y="310" font-weight="700" fill="#1B2A2C">triage_mapping.csv</text>
+    <text x="843" y="328" fill="#5A6E70">photograph → plate · treatment · seq.</text>
+
+    <rect x="827" y="344" width="289" height="46" rx="6" fill="#DCEEF2"/>
+    <text x="843" y="364" font-weight="700" fill="#1B2A2C">crop_manifest.csv / .json</text>
+    <text x="843" y="382" fill="#5A6E70">the four source corners of every crop</text>
+
+    <rect x="827" y="398" width="289" height="34" rx="6" fill="#EFF7F9"/>
+    <text x="843" y="420" font-weight="700" fill="#1B2A2C">PlatePrep_ImageJ_scale.ijm</text>
+  </g>
+
+  <!-- downstream -->
+  <text x="827" y="478" font-size="13" fill="#5A6E70">→ CoralNet · ImageJ / Fiji · analysis</text>
+
+  <!-- footer notes -->
+  <rect x="60" y="492" width="1080" height="40" rx="8" fill="#FFFFFF" stroke="#EAE4D7" stroke-width="2"/>
+  <text x="80" y="517" font-size="13" fill="#33474A"><tspan font-weight="700" fill="#3D7A37">Photographs never leave the computer.</tspan>  All image processing is local; the manifest lets any crop be re-derived from its source photograph.</text>
+</svg>
