@@ -30,7 +30,15 @@
   #steps{display:flex;gap:0;align-items:center;padding:0 14px;background:#0d1218;border-bottom:1px solid #000;flex:none}
   .step{display:flex;align-items:center;gap:7px;padding:8px 14px;color:var(--mut);font-size:12.5px;border-bottom:2px solid transparent;cursor:pointer}
   .step:hover{color:var(--ink)}
-  input.missing{border-color:var(--bad) !important;box-shadow:0 0 0 1px var(--bad)}
+  input.missing,select.missing{border-color:var(--bad) !important;box-shadow:0 0 0 1px var(--bad)}
+  button.on{border-color:#f0883e !important;box-shadow:0 0 0 1px #f0883e;color:#ffd9b3}
+  #ifdoBox{border:1px solid #33415a;border-radius:10px;padding:10px 12px;margin:10px 0;text-align:left}
+  #ifdoBox summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13.5px}
+  #ifBody .cfgrow{margin:8px 0 0}
+  #ifBody input[type=text]{width:100%;box-sizing:border-box}
+  #ifBody .cfgf{flex:1;min-width:150px}
+  #ifBody textarea{width:100%;box-sizing:border-box}
+  #ifMissing{color:var(--warn);font-size:12px;margin-top:8px;white-space:pre-wrap}
   .step .n{width:20px;height:20px;border-radius:50%;background:#263040;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
   .step.on{color:var(--ink);border-bottom-color:var(--acc)}
   .step.on .n{background:var(--acc);color:#fff}
@@ -131,7 +139,7 @@
   /* final */
   #scrFinish{display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
   #scrFinish.on{display:flex}
-  #scrFinish .card{max-width:620px;background:var(--panel);border:1px solid #33415a;border-radius:12px;padding:26px}
+  #scrFinish .card{max-width:760px;background:var(--panel);border:1px solid #33415a;border-radius:12px;padding:26px}
   #scrFinish table{border-collapse:collapse;width:100%;margin:10px 0}
   #scrFinish td{padding:4px 8px;border-bottom:1px solid #2a3442;font-size:13px}
   #scrFinish td:first-child{font-family:ui-monospace,Menlo,monospace;color:var(--teal)}
@@ -163,7 +171,7 @@
     </div>
   </div>
   <span class="pill" id="counter">—</span>
-  <span class="pill" id="ver" title="build">v1.1.2 · 2026-08-16</span>
+  <span class="pill" id="ver" title="build">v1.2.0 · 2026-12-03</span>
   <span class="sp"></span>
   <span class="lab" id="outSizeWrap" style="display:none"><span data-i18n="outRes"></span>
     <select id="sizeSel" style="margin-left:5px">
@@ -230,6 +238,11 @@
       <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
         <label data-i18n="rdPlate"></label><input id="rdPlateCm" type="number" step="0.1" min="1" value="10" style="width:70px"> cm
       </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+        <label data-i18n="rdRefr"></label>
+        <select id="rdRefr"><option value="manifest" selected data-i18n="rdRefrMan"></option><option value="sea" data-i18n="rdRefrSea"></option><option value="fresh" data-i18n="rdRefrFresh"></option><option value="none" data-i18n="rdRefrNone"></option></select>
+        <label data-i18n="rdFov"></label><input id="rdFov" type="number" step="0.01" min="1" style="width:90px">
+      </div>
       <div class="row" style="gap:8px;margin-top:12px">
         <button class="primary" id="rdRun" data-i18n="rdRun" disabled></button>
         <button id="rdClose" data-i18n="rdClose"></button>
@@ -289,6 +302,27 @@
           <button onclick="openMap()" data-i18n="cfgMapBtn"></button>
         </div>
         <div class="cfghint" data-i18n="cfgMapHint"></div>
+      </div>
+      <div class="cfgcard">
+        <h3 data-i18n="cfgOptics"></h3>
+        <div class="cfgrow">
+          <div class="cfgf"><label data-i18n="cfgMedium"></label><select id="cfgMedium" style="min-width:230px"></select></div>
+          <div class="cfgf" id="cfgNWrap" style="display:none"><label data-i18n="cfgRefN"></label><input id="cfgRefN" type="number" step="0.001" min="1" max="2" value="1.34" style="width:90px"></div>
+          <div class="cfgf"><label data-i18n="cfgLensModel"></label>
+            <select id="cfgLensModel"><option value="rect" selected data-i18n="cfgLensRect"></option><option value="radial" data-i18n="cfgLensRadial"></option></select>
+          </div>
+        </div>
+        <div class="cfgrow">
+          <div class="cfgf" id="cfgFovWrap" style="display:none"><label data-i18n="cfgFov"></label>
+            <select id="cfgFovSel"><option value="auto" selected data-i18n="cfgFovAuto"></option><option value="fov" data-i18n="cfgFovManual"></option><option value="f35" data-i18n="cfgFovF35"></option></select>
+            <span class="src" id="cfgFovSrc"></span>
+          </div>
+          <div class="cfgf" id="cfgFovValWrap" style="display:none"><label id="cfgFovValLab"></label><input id="cfgFovVal" type="number" step="0.01" min="1" style="width:100px"></div>
+          <div class="cfgf" id="cfgKWrap" style="display:none"><label>k1 &nbsp;/&nbsp; k2</label>
+            <div class="row" style="gap:6px"><input id="cfgK1" type="number" step="0.0001" value="0" style="width:100px"><input id="cfgK2" type="number" step="0.0001" value="0" style="width:100px"></div>
+          </div>
+        </div>
+        <div class="cfghint" data-i18n="cfgOpticsHint"></div>
       </div>
       <div class="cfgcard">
         <h3 data-i18n="cfgWx"></h3>
@@ -351,6 +385,7 @@
       <div class="gpf gphi"><label data-i18n="gpPlate"></label><select id="gpPlate"><option value=""></option></select></div>
       <div class="gpf"><label data-i18n="gpTreat"></label><input id="gpTreat" type="text" readonly style="width:180px"></div>
       <div class="gpf gpseq"><label>Seq</label><input id="gpSeq" type="text" inputmode="numeric" value="01"></div>
+      <div class="gpf"><label data-i18n="gpCap"></label><select id="gpCap"></select></div>
       <div class="gpf gpname"><label data-i18n="gpName"></label><div id="gpName">—</div></div>
       <div class="gpf gpnotes"><label data-i18n="gpNotes"></label><textarea id="gpNotes" rows="2"></textarea></div>
     </div>
@@ -369,6 +404,7 @@
           <div class="lab" data-i18n="curImage"></div>
           <div class="big" id="curName">—</div>
           <div class="lab" id="curMeta">—</div>
+          <div class="lab" id="curOptics" style="color:var(--teal)"></div>
         </div>
         <div id="hint"></div>
         <div id="cornerList">
@@ -384,6 +420,7 @@
         <div class="row" style="flex-wrap:wrap;gap:6px">
           <button id="btnUndo" data-i18n="btnUndo"></button>
           <button id="btnReset" data-i18n="btnReset"></button>
+          <button id="btnEdge" data-i18n="btnEdge"></button>
         </div>
         <div class="row" style="flex-wrap:wrap;gap:6px">
           <button id="btnSkip" data-i18n="btnSkip"></button>
@@ -403,6 +440,35 @@
       <h2 data-i18n="finTitle"></h2>
       <p class="lab" data-i18n="finIntro"></p>
       <table id="finTable"></table>
+      <details id="ifdoBox">
+        <summary data-i18n="ifTitle"></summary>
+        <label class="lab" style="display:block;margin-top:8px"><input type="checkbox" id="ifEnable" checked> <span data-i18n="ifEnable"></span></label>
+        <div id="ifBody">
+          <p class="lab" data-i18n="ifIntro" style="margin:8px 0 0"></p>
+          <div class="cfgrow"><div class="cfgf" style="flex:2"><label data-i18n="ifSetName"></label><input id="ifSetName" type="text"></div>
+            <div class="cfgf"><label data-i18n="ifEvent"></label><input id="ifEvent" type="text"></div></div>
+          <div class="cfgrow"><div class="cfgf"><label data-i18n="ifContext"></label><input id="ifContext" type="text"></div>
+            <div class="cfgf"><label data-i18n="ifContextUri"></label><input id="ifContextUri" type="text" placeholder="https://"></div></div>
+          <div class="cfgrow"><div class="cfgf"><label data-i18n="ifProject"></label><input id="ifProject" type="text"></div>
+            <div class="cfgf"><label data-i18n="ifProjectUri"></label><input id="ifProjectUri" type="text" placeholder="https://"></div></div>
+          <div class="cfgrow"><div class="cfgf"><label data-i18n="ifPlatform"></label><input id="ifPlatform" type="text"></div>
+            <div class="cfgf"><label data-i18n="ifSensor"></label><input id="ifSensor" type="text"></div></div>
+          <div class="cfgrow"><div class="cfgf"><label data-i18n="ifPi"></label><input id="ifPi" type="text"></div>
+            <div class="cfgf"><label data-i18n="ifPiUri"></label><input id="ifPiUri" type="text" placeholder="https://orcid.org/0000-0000-0000-0000"></div></div>
+          <div class="cfgrow"><div class="cfgf" style="flex:1 1 100%"><label data-i18n="ifCreators"></label><textarea id="ifCreators" rows="2"></textarea></div></div>
+          <div class="cfgrow"><div class="cfgf" style="flex:0 0 130px;min-width:130px"><label data-i18n="ifLicense"></label><select id="ifLicense"><option>CC-BY</option><option>CC-0</option><option value="" data-i18n="ifLicenseOther"></option></select></div>
+            <div class="cfgf"><label data-i18n="ifLicenseUri"></label><input id="ifLicenseUri" type="text" placeholder="https://"></div>
+            <div class="cfgf"><label data-i18n="ifCopyright"></label><input id="ifCopyright" type="text"></div></div>
+          <div class="cfgrow"><div class="cfgf"><label data-i18n="ifSetHandle"></label><input id="ifSetHandle" type="text" placeholder="https://doi.org/…"></div>
+            <div class="cfgf"><label data-i18n="ifImgBase"></label><input id="ifImgBase" type="text" placeholder="https://…/files"></div></div>
+          <div class="cfgrow"><div class="cfgf" style="flex:0 0 120px;min-width:120px"><label data-i18n="ifUtc"></label><input id="ifUtc" type="text" placeholder="-03:00"></div>
+            <div class="cfgf" style="flex:0 0 150px;min-width:150px"><label data-i18n="ifUncert"></label><input id="ifUncert" type="text" inputmode="decimal"></div>
+            <div class="cfgf"><label data-i18n="ifDeployment"></label><select id="ifDeployment"><option>experiment</option><option>survey</option><option>mapping</option><option>stationary</option><option>exploration</option><option>sampling</option></select></div>
+            <div class="cfgf"><label data-i18n="ifIllum"></label><select id="ifIllum"><option>sunlight</option><option>artificial light</option><option>mixed light</option></select></div></div>
+          <div class="cfgrow"><div class="cfgf" style="flex:1 1 100%"><label data-i18n="ifAbstract"></label><textarea id="ifAbstract" rows="6"></textarea></div></div>
+          <div id="ifMissing"></div>
+        </div>
+      </details>
       <p class="lab" data-i18n="finNext"></p>
       <div class="row" style="justify-content:center;margin-top:10px;gap:10px">
         <button id="btnBackCrop" data-i18n="finBack"></button>
@@ -461,15 +527,15 @@
 <script>
 'use strict';
 /* =================================================================================
-   PlatePrep — settlement-plate imagery: from field photos to annotation-ready images
+   PlatePrep — settlement-plate imagery: from field photos to rectified, documented images
    Projeto Bioē — IB/Unicamp · FAPESP (PROASA) #2025/0787809 · CC BY 4.0
    ================================================================================= */
 
 /* ============================ I18N ============================ */
 const I18N={
 pt:{
-  tagline:'PROJETO BIOĒ · das fotos de campo à imagem pronta para anotação',
-  tagline2:'das fotos de campo à imagem pronta para anotação',
+  tagline:'PROJETO BIOĒ · das fotos de campo à imagem retificada da placa',
+  tagline2:'das fotos de campo à imagem retificada da placa',
   restart:'Recomeçar',outRes:'Saída:',
   step1:'Configurar',step2:'Triagem',step3:'Seleção',step4:'Recorte',step5:'Finalizar',
   next:'Avançar ▶',skipTriage:'Pular triagem ▶',toCrop:'Começar a recortar ▶',
@@ -482,7 +548,7 @@ pt:{
   btnStart:'Escolher pastas e começar',
   rdLink:'Re-derivar recortes a partir de um manifesto…',
   rdTitle:'Re-derivar recortes de um manifesto',
-  rdIntro:'Reproduz recortes já feitos (pode adicionar vários manifestos, um de cada pasta; nomes repetidos usam a primeira ocorrência): para cada linha do(s) manifesto(s) (crop_manifest.csv/.json ou manifesto_recortes.*), localiza a foto original pelo nome na pasta escolhida (busca recursiva), aplica os 4 cantos registrados (reescalados se a foto tiver outra resolução) e grava o recorte com a versão atual do programa. Saída: recortes + crop_manifest.csv/.json em coordenadas nativas + rederive_log.csv + render_audit.csv.',
+  rdIntro:'Reproduz recortes já feitos (pode adicionar vários manifestos, um de cada pasta; nomes repetidos usam a primeira ocorrência): para cada linha do(s) manifesto(s) (crop_manifest.csv/.json ou manifesto_recortes.*), localiza a foto original pelo nome na pasta escolhida (busca recursiva), aplica os 4 cantos registrados (reescalados se a foto tiver outra resolução) e a correção de refração/lente registrada — ou a escolhida abaixo, para manifestos anteriores à v1.2 — e grava o recorte com a versão atual do programa. Saída: recortes + crop_manifest.csv/.json em coordenadas nativas + rederive_log.csv + render_audit.csv.',
   rdPickSrc:'1 · Pasta das fotos originais',rdPickMan:'2 · Adicionar manifesto(s)',rdPickOut:'3 · Pasta de saída',
   rdPlate:'Lado da placa:',rdRun:'Iniciar',rdClose:'Fechar',
   rdNoFS:'Este modo requer a API File System Access (Chrome/Edge em HTTPS ou localhost).',
@@ -519,6 +585,29 @@ pt:{
   selCount:(a,b)=>`${a} / ${b} selecionadas`,selDone:'já cortada',selPage:(a,b)=>`Página ${a} / ${b}`,
   selNeedOne:'Selecione ao menos uma foto.',
   gpDay:'Dia',gpPlate:'Placa ⚠ conferir',gpTreat:'Tratamento (auto)',gpName:'Nome do arquivo gerado',gpNotes:'Notas (Comments — editável)',
+  gpCap:'Captura',capOpt:{'':'Na água (sem sufixo)','LF':'Lab — foto simples (_LF)','LM':'Lab — mosaico (_LM)'},
+  capCsv:{'LF':'Laboratório — foto simples','LM':'Laboratório — mosaico de fotos'},
+  cfgOptics:'Óptica: onde as fotos foram feitas',cfgMedium:'Meio (obrigatório)',cfgRefN:'Índice de refração',
+  medChoose:'— escolher —',medAir:'No ar (sem correção de refração)',medSea:'Debaixo d\'água — mar (n = 1,34)',medFresh:'Debaixo d\'água — água doce (n = 1,333)',medOther:'Debaixo d\'água — outro índice…',
+  cfgLensModel:'Lente',cfgLensRect:'Retilínea (ex.: GoPro em modo Linear)',cfgLensRadial:'Outra: polinômio radial k1, k2',
+  cfgFov:'Campo de visão da câmera',cfgFovAuto:'Automático (lido de cada arquivo)',cfgFovManual:'Digitar o campo diagonal (°)',cfgFovF35:'Digitar a focal equivalente 35 mm',
+  cfgFovLab:'Campo diagonal no ar (°)',cfgF35Lab:'Focal equiv. 35 mm (mm)',fovDetected:'do arquivo: ',fovNone:'os arquivos não trazem o campo de visão — digite um valor',
+  cfgOpticsHint:'Debaixo d\'água, atrás de uma janela plana, a imagem é ampliada do centro para as bordas, e o modo Linear da câmera (calibrado no ar) não corrige isso. Com o meio informado, o PlatePrep desfaz a refração antes de retificar a placa. Nada é ajustado: a distância focal vem do campo de visão gravado no arquivo e o índice de refração é o da água. Os parâmetros ficam gravados no manifesto.',
+  needMedium:'Informe o meio em que as fotos foram feitas (ar ou água).',needN:'Índice de refração inválido.',needFov:'Sem campo de visão da câmera: escolha "digitar" e informe o valor.',badK:'k1/k2 não produzem uma correção monotônica — confira os valores.',
+  optNone:(m)=>m==='air'?'óptica: no ar, sem correção':'óptica: sem correção',optErr:'⚠ óptica: sem campo de visão — a correção não pode ser aplicada',
+  optFlat:(n,f,s)=>`óptica: refração corrigida · n = ${n} · campo ${(+f).toFixed(2)}° (${s})`,optRadial:(a,b)=>`óptica: polinômio radial k1 = ${a}, k2 = ${b}`,
+  fovSrcName:{file:'deste arquivo',campaign:'de outro arquivo da campanha',user:'digitado','user-f35':'da focal digitada',manifest:'do manifesto'},
+  btnEdge:'Canto por arestas (E)',edgeHint:(k)=>'Canto escondido — '+['clique um ponto sobre a 1ª aresta que chega a ele.','clique outro ponto na mesma aresta, longe do primeiro.','agora um ponto sobre a 2ª aresta.','e outro ponto na 2ª aresta.'][k]+' ('+k+'/4) · <kbd>E</kbd> cancela',
+  edgeParallel:'As duas arestas marcadas são quase paralelas (ou os pontos estão muito juntos). Marque de novo.',edgeOutside:'Atenção: o canto calculado cai fora da foto.',edgeFull:'Os 4 cantos já estão marcados — desfaça um para usar as arestas.',
+  ifTitle:'iFDO — metadados FAIR do conjunto de imagens',ifEnable:'Gravar também o arquivo iFDO (formato v2.1.0)',
+  ifIntro:'O iFDO descreve o conjunto de imagens num formato padronizado, legível por pessoas e por máquinas. O PlatePrep preenche o que sabe (campanha, posição, câmera, geometria, identidade de cada arquivo); o restante é com você. Campos pessoais e de licença ficam lembrados neste navegador.',
+  ifSetName:'Nome do conjunto',ifEvent:'Evento (esta campanha)',ifContext:'Contexto (programa/projeto maior)',ifContextUri:'Link do contexto',ifProject:'Projeto (experimento)',ifProjectUri:'Link do projeto',
+  ifPlatform:'Plataforma da câmera',ifSensor:'Sensor (câmera)',ifPi:'Pesquisador responsável',ifPiUri:'ORCID do responsável (link)',
+  ifCreators:'Autores das imagens — um por linha: Nome | link ORCID (opcional)',ifLicense:'Licença',ifLicenseOther:'Outra',ifLicenseUri:'Link da licença',ifCopyright:'Copyright / contato',
+  ifSetHandle:'Link permanente do conjunto (DOI/Handle)',ifImgBase:'Endereço base dos arquivos de imagem',ifUtc:'Relógio da câmera (UTC±hh:mm)',ifUncert:'Incerteza da posição (m)',
+  ifDeployment:'Tipo de operação',ifIllum:'Iluminação',ifAbstract:'Resumo (o quê, quando, onde, por quê e como — rascunho gerado, edite)',
+  ifMissingMsg:(l)=>'iFDO gravado, mas incompleto. Ainda faltam, antes de publicar:\n  · '+l.join('\n  · '),ifOk:'iFDO gravado com todos os campos obrigatórios.',
+  rdRefr:'Refração:',rdRefrMan:'como está em cada manifesto',rdRefrSea:'aplicar agora — mar (n = 1,34)',rdRefrFresh:'aplicar agora — água doce (n = 1,333)',rdRefrNone:'não aplicar',rdFov:'campo diagonal (°) se o arquivo não trouxer:',
   gpPlateOpt:(n,t)=>`Placa ${String(n).padStart(2,'0')}${t?' — '+t:''}`,
   gpMissing:(l)=>'Faltam: '+l.join(', '),gpChoose:'— escolher —',
   gpFromTriage:'placa sugerida pela triagem',gpLockedNote:'✓ Nome já padronizado — campos preenchidos automaticamente',
@@ -528,7 +617,7 @@ pt:{
   btnUndo:'Desfazer ponto',btnReset:'Reiniciar',btnSkip:'Pular esta',btnSave:'Salvar e próxima ▶',
   clickCorner:(c)=>['Clique o canto superior-esquerdo.','Clique o canto superior-direito.','Clique o canto inferior-direito.','Clique o canto inferior-esquerdo.'][c],
   corners4:'✅ 4 cantos marcados. Ajuste arrastando se precisar e pressione <b>Enter</b> para salvar.',
-  shortcuts:'<b>Atalhos:</b> <kbd>Enter</kbd> salvar · <kbd>Bksp</kbd> desfazer · <kbd>Esc</kbd> limpar · <kbd>s</kbd> pular · roda = rolar · <kbd>Shift</kbd>+roda = horizontal · <kbd>Ctrl/⌘</kbd>+roda = zoom · <kbd>Alt</kbd>+arrastar = mover · <kbd>C</kbd> centralizar · <kbd>R</kbd> girar · setas = ajuste fino',
+  shortcuts:'<b>Atalhos:</b> <kbd>Enter</kbd> salvar · <kbd>Bksp</kbd> desfazer · <kbd>Esc</kbd> limpar · <kbd>s</kbd> pular · roda = rolar · <kbd>Shift</kbd>+roda = horizontal · <kbd>Ctrl/⌘</kbd>+roda = zoom · <kbd>Alt</kbd>+arrastar = mover · <kbd>C</kbd> centralizar · <kbd>R</kbd> girar · <kbd>E</kbd> canto por arestas · setas = ajuste fino',
   loading:'Carregando imagem…',rotated:'Girada 90°. Marque os 4 cantos novamente.',
   waitLoad:'Aguarde a imagem carregar.',need4:'Marque os 4 cantos antes de salvar.',needFields:'Preencha Experimento, Dia e Placa antes de salvar.',
   saveErr:'⚠ Erro ao gravar: ',saveErrToast:'Erro ao gravar — veja a mensagem no painel lateral.',
@@ -548,8 +637,8 @@ pt:{
   noImages:'Nenhuma imagem (JPG/PNG) encontrada na pasta de entrada.',
   readingExif:'Lendo EXIF…',photos:(n)=>`${n} fotos`,
   finTitle:'Finalizar',finIntro:'Resumo do que foi produzido nesta sessão:',
-  finRows:{cropped:'imagens recortadas',csv:'linhas no CSV de metadados',map:'fotos mapeadas na triagem',skipped:'fotos puladas',ijm:'px/cm (escala no cabeçalho JFIF + macro ImageJ)'},
-  finNext:'Ao gravar, a pasta de saída recebe: os recortes (JPG), metadata_coralnet.csv (pronto para importar na plataforma), triage_mapping.csv (triagem) e crop_manifest.csv/.json (os 4 cantos de cada recorte — reprodutibilidade) e PlatePrep_ImageJ_scale.ijm (macro que calibra a escala no ImageJ/Fiji). Cada JPG leva a escala física (px/cm) no cabeçalho JFIF.',
+  finRows:{cropped:'imagens recortadas',csv:'linhas no CSV de metadados',map:'fotos mapeadas na triagem',skipped:'fotos puladas',ijm:'px/cm (escala no cabeçalho JFIF + macro ImageJ)',ifdo:'metadados FAIR do conjunto (iFDO v2.1.0)',refr:'recortes com correção de refração/lente'},
+  finNext:'Ao gravar, a pasta de saída recebe: os recortes (JPG), metadata_coralnet.csv (pronto para importar na plataforma), triage_mapping.csv (triagem) e crop_manifest.csv/.json (os 4 cantos e os parâmetros de correção de cada recorte — reprodutibilidade), PlatePrep_ImageJ_scale.ijm (macro que calibra a escala no ImageJ/Fiji) e, se marcado acima, o arquivo iFDO. Cada JPG leva a escala física (px/cm) no cabeçalho JFIF e, no EXIF, um identificador único, a data e a câmera da foto original.',
   finBack:'◀ Voltar ao recorte',finWrite:'Gravar arquivos finais',
   finDone:'Arquivos gravados na pasta de saída. ✔',finZip:'Arquivo .zip baixado com todos os resultados. ✔',
   weatherNote:(a,c,w)=>{const b=[];if(a)b.push(`temp. do ar ${a} °C`);if(c)b.push(c);if(w)b.push(`temp. da água ~${w} °C`);return b.length?'Clima: '+b.join('; ')+'.':'';},
@@ -559,8 +648,8 @@ pt:{
   wmo:{0:'céu limpo',1:'predominantemente limpo',2:'parcialmente nublado',3:'nublado',45:'nevoeiro',48:'nevoeiro com gelo',51:'garoa fraca',53:'garoa',55:'garoa forte',56:'garoa congelante',61:'chuva fraca',63:'chuva',65:'chuva forte',66:'chuva congelante',71:'neve fraca',73:'neve',75:'neve forte',80:'pancadas fracas',81:'pancadas de chuva',82:'pancadas fortes',95:'trovoada',96:'trovoada com granizo',99:'trovoada com granizo'}
 },
 en:{
-  tagline:'BIOĒ PROJECT · from field photos to annotation-ready images',
-  tagline2:'from field photos to annotation-ready images',
+  tagline:'BIOĒ PROJECT · from field photos to rectified plate images',
+  tagline2:'from field photos to rectified plate images',
   restart:'Restart',outRes:'Output:',
   step1:'Set up',step2:'Triage',step3:'Selection',step4:'Crop',step5:'Finish',
   next:'Next ▶',skipTriage:'Skip triage ▶',toCrop:'Start cropping ▶',
@@ -573,7 +662,7 @@ en:{
   btnStart:'Choose folders and start',
   rdLink:'Re-derive crops from a manifest…',
   rdTitle:'Re-derive crops from a manifest',
-  rdIntro:'Reproduces crops made earlier (several manifests can be added, one folder at a time; repeated names use the first occurrence): for each row of the manifest(s) (crop_manifest.csv/.json or manifesto_recortes.*), finds the source photograph by name in the chosen folder (recursive search), applies the recorded four corners (rescaled if the photograph has a different resolution) and writes the crop with the current version of the program. Output: crops + crop_manifest.csv/.json in native coordinates + rederive_log.csv + render_audit.csv.',
+  rdIntro:'Reproduces crops made earlier (several manifests can be added, one folder at a time; repeated names use the first occurrence): for each row of the manifest(s) (crop_manifest.csv/.json or manifesto_recortes.*), finds the source photograph by name in the chosen folder (recursive search), applies the recorded four corners (rescaled if the photograph has a different resolution) and the recorded refraction/lens correction — or the one chosen below, for manifests older than v1.2 — and writes the crop with the current version of the program. Output: crops + crop_manifest.csv/.json in native coordinates + rederive_log.csv + render_audit.csv.',
   rdPickSrc:'1 · Source-photo folder',rdPickMan:'2 · Add manifest(s)',rdPickOut:'3 · Output folder',
   rdPlate:'Plate side:',rdRun:'Start',rdClose:'Close',
   rdNoFS:'This mode needs the File System Access API (Chrome/Edge over HTTPS or localhost).',
@@ -610,6 +699,29 @@ en:{
   selCount:(a,b)=>`${a} / ${b} selected`,selDone:'already cropped',selPage:(a,b)=>`Page ${a} / ${b}`,
   selNeedOne:'Select at least one photo.',
   gpDay:'Date',gpPlate:'Plate ⚠ verify',gpTreat:'Treatment (auto)',gpName:'Generated file name',gpNotes:'Notes (Comments — editable)',
+  gpCap:'Capture',capOpt:{'':'In water (no suffix)','LF':'Lab — single photo (_LF)','LM':'Lab — stitched mosaic (_LM)'},
+  capCsv:{'LF':'Laboratory — single photo','LM':'Laboratory — stitched photo mosaic'},
+  cfgOptics:'Optics: where the photographs were taken',cfgMedium:'Medium (required)',cfgRefN:'Refractive index',
+  medChoose:'— choose —',medAir:'In air (no refraction correction)',medSea:'Under water — sea water (n = 1.34)',medFresh:'Under water — fresh water (n = 1.333)',medOther:'Under water — other index…',
+  cfgLensModel:'Lens',cfgLensRect:'Rectilinear (e.g. GoPro in Linear mode)',cfgLensRadial:'Other: radial polynomial k1, k2',
+  cfgFov:'Camera field of view',cfgFovAuto:'Automatic (read from each file)',cfgFovManual:'Type the diagonal field of view (°)',cfgFovF35:'Type the 35 mm-equivalent focal length',
+  cfgFovLab:'Diagonal field of view in air (°)',cfgF35Lab:'35 mm-equiv. focal length (mm)',fovDetected:'from file: ',fovNone:'the files do not record the field of view — type a value',
+  cfgOpticsHint:'Under water, behind a flat port, the image is magnified from the centre outwards, and the camera\'s Linear mode (calibrated for air) does not correct it. Once the medium is given, PlatePrep undoes the refraction before rectifying the plate. Nothing is fitted: the focal length comes from the field of view recorded in the file and the refractive index is that of the water. The parameters are written to the manifest.',
+  needMedium:'State the medium the photographs were taken in (air or water).',needN:'Invalid refractive index.',needFov:'No camera field of view available: choose "type" and enter the value.',badK:'k1/k2 do not give a monotonic correction — check the values.',
+  optNone:(m)=>m==='air'?'optics: in air, no correction':'optics: no correction',optErr:'⚠ optics: no field of view — the correction cannot be applied',
+  optFlat:(n,f,s)=>`optics: refraction corrected · n = ${n} · field of view ${(+f).toFixed(2)}° (${s})`,optRadial:(a,b)=>`optics: radial polynomial k1 = ${a}, k2 = ${b}`,
+  fovSrcName:{file:'from this file',campaign:'from another file of the campaign',user:'typed','user-f35':'from the typed focal length',manifest:'from the manifest'},
+  btnEdge:'Corner from edges (E)',edgeHint:(k)=>'Hidden corner — '+['click a point on the 1st edge that reaches it.','click another point on the same edge, away from the first.','now a point on the 2nd edge.','and another point on the 2nd edge.'][k]+' ('+k+'/4) · <kbd>E</kbd> cancels',
+  edgeParallel:'The two edges are nearly parallel (or the points are too close together). Mark them again.',edgeOutside:'Note: the computed corner falls outside the photograph.',edgeFull:'All 4 corners are already set — undo one to use the edges.',
+  ifTitle:'iFDO — FAIR metadata for the image set',ifEnable:'Also write the iFDO file (format v2.1.0)',
+  ifIntro:'The iFDO describes the image set in a standard format readable by people and machines. PlatePrep fills in what it knows (campaign, position, camera, geometry, identity of each file); the rest is yours. Personal and licence fields are remembered in this browser.',
+  ifSetName:'Image set name',ifEvent:'Event (this campaign)',ifContext:'Context (programme / larger project)',ifContextUri:'Context link',ifProject:'Project (experiment)',ifProjectUri:'Project link',
+  ifPlatform:'Camera platform',ifSensor:'Sensor (camera)',ifPi:'Principal investigator',ifPiUri:'PI ORCID (link)',
+  ifCreators:'Image creators — one per line: Name | ORCID link (optional)',ifLicense:'Licence',ifLicenseOther:'Other',ifLicenseUri:'Licence link',ifCopyright:'Copyright / contact',
+  ifSetHandle:'Persistent link of the set (DOI/Handle)',ifImgBase:'Base address of the image files',ifUtc:'Camera clock (UTC±hh:mm)',ifUncert:'Position uncertainty (m)',
+  ifDeployment:'Deployment',ifIllum:'Illumination',ifAbstract:'Abstract (what, when, where, why and how — generated draft, edit it)',
+  ifMissingMsg:(l)=>'iFDO written, but incomplete. Still to fill before publishing:\n  · '+l.join('\n  · '),ifOk:'iFDO written with every required field.',
+  rdRefr:'Refraction:',rdRefrMan:'as recorded in each manifest',rdRefrSea:'apply now — sea water (n = 1.34)',rdRefrFresh:'apply now — fresh water (n = 1.333)',rdRefrNone:'do not apply',rdFov:'diagonal field of view (°) if the file has none:',
   gpPlateOpt:(n,t)=>`Plate ${String(n).padStart(2,'0')}${t?' — '+t:''}`,
   gpMissing:(l)=>'Missing: '+l.join(', '),gpChoose:'— choose —',
   gpFromTriage:'plate suggested by triage',gpLockedNote:'✓ Name already standardized — fields filled automatically',
@@ -619,7 +731,7 @@ en:{
   btnUndo:'Undo point',btnReset:'Reset',btnSkip:'Skip this',btnSave:'Save & next ▶',
   clickCorner:(c)=>['Click the top-left corner.','Click the top-right corner.','Click the bottom-right corner.','Click the bottom-left corner.'][c],
   corners4:'✅ 4 corners set. Drag to adjust if needed and press <b>Enter</b> to save.',
-  shortcuts:'<b>Shortcuts:</b> <kbd>Enter</kbd> save · <kbd>Bksp</kbd> undo · <kbd>Esc</kbd> clear · <kbd>s</kbd> skip · wheel = scroll · <kbd>Shift</kbd>+wheel = horizontal · <kbd>Ctrl/⌘</kbd>+wheel = zoom · <kbd>Alt</kbd>+drag = pan · <kbd>C</kbd> center · <kbd>R</kbd> rotate · arrows = fine-tune',
+  shortcuts:'<b>Shortcuts:</b> <kbd>Enter</kbd> save · <kbd>Bksp</kbd> undo · <kbd>Esc</kbd> clear · <kbd>s</kbd> skip · wheel = scroll · <kbd>Shift</kbd>+wheel = horizontal · <kbd>Ctrl/⌘</kbd>+wheel = zoom · <kbd>Alt</kbd>+drag = pan · <kbd>C</kbd> center · <kbd>R</kbd> rotate · <kbd>E</kbd> corner from edges · arrows = fine-tune',
   loading:'Loading image…',rotated:'Rotated 90°. Mark the 4 corners again.',
   waitLoad:'Wait for the image to load.',need4:'Mark the 4 corners before saving.',needFields:'Fill in Experiment, Date and Plate before saving.',
   saveErr:'⚠ Write error: ',saveErrToast:'Write error — see the message in the side panel.',
@@ -639,8 +751,8 @@ en:{
   noImages:'No images (JPG/PNG) found in the input folder.',
   readingExif:'Reading EXIF…',photos:(n)=>`${n} photos`,
   finTitle:'Finish',finIntro:'Summary of what this session produced:',
-  finRows:{cropped:'cropped images',csv:'rows in the metadata CSV',map:'photos mapped in triage',skipped:'photos skipped',ijm:'px/cm (scale in JFIF header + ImageJ macro)'},
-  finNext:'On write, the output folder receives: the crops (JPG), metadata_coralnet.csv (ready to import into the platform), triage_mapping.csv (triage) and crop_manifest.csv/.json (the 4 corners of each crop — reproducibility) and PlatePrep_ImageJ_scale.ijm (macro that calibrates the scale in ImageJ/Fiji). Every JPG carries its physical scale (px/cm) in the JFIF header.',
+  finRows:{cropped:'cropped images',csv:'rows in the metadata CSV',map:'photos mapped in triage',skipped:'photos skipped',ijm:'px/cm (scale in JFIF header + ImageJ macro)',ifdo:'FAIR metadata of the image set (iFDO v2.1.0)',refr:'crops with refraction/lens correction'},
+  finNext:'On write, the output folder receives: the crops (JPG), metadata_coralnet.csv (ready to import into the platform), triage_mapping.csv (triage) and crop_manifest.csv/.json (the 4 corners and the correction parameters of each crop — reproducibility), PlatePrep_ImageJ_scale.ijm (macro that calibrates the scale in ImageJ/Fiji) and, if ticked above, the iFDO file. Every JPG carries its physical scale (px/cm) in the JFIF header and, in its EXIF, a unique identifier and the date and camera of the source photograph.',
   finBack:'◀ Back to cropping',finWrite:'Write final files',
   finDone:'Files written to the output folder. ✔',finZip:'.zip downloaded with all results. ✔',
   weatherNote:(a,c,w)=>{const b=[];if(a)b.push(`air temp. ${a} °C`);if(c)b.push(c);if(w)b.push(`water temp. ~${w} °C`);return b.length?'Weather: '+b.join('; ')+'.':'';},
@@ -658,11 +770,11 @@ function setLang(l){LANG=l;try{localStorage.setItem('plateprep_lang',l);}catch(e
   document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==='string')el.innerHTML=v;});
   document.getElementById('shortcuts').innerHTML=t('shortcuts');
   if(detectedCam)document.getElementById('cfgCamSrc').textContent=t('camDetected')+detectedCam;
-  fillSitePresets();renderGpsHint();
+  fillSitePresets();renderGpsHint();opticsFill();gpFillCapOptions();
   if(!document.getElementById('fsWarn').hidden)document.getElementById('fsWarn').innerHTML=t('fsWarn');
   renderStepGo(); if(curScreen==='triage')triRender();
   if(curScreen==='select'){galRenderPage();updateGalCount();}
-  if(curScreen==='crop'){gpFillPlateOptions();gpUpdate(false);updateHint();}
+  if(curScreen==='crop'){gpFillPlateOptions();gpUpdate(false);updateHint();setPhotoCorr();}
   if(curScreen==='finish')renderFinish();
 }
 
@@ -670,6 +782,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('plateprep_lang',l);}catch(e
 const DEFAULT_TREAT={1:'C',2:'A',3:'F',4:'B',5:'E',6:'D',7:'E',8:'B',9:'D',10:'A',11:'C',12:'F',13:'A',14:'D',15:'C',16:'F',17:'B',18:'E',19:'F',20:'C',21:'A',22:'E',23:'D',24:'B',25:'D',26:'F',27:'B',28:'C',29:'A',30:'E'};
 const DEFAULT_NAMES={A:'Graphite',B:'Metallic copper',C:'Titanium dioxide (anatase)',D:'Zinc oxide',E:'Copper oxide',F:'Control'};
 let PLATE_TREAT={...DEFAULT_TREAT}, TREAT_NAMES={...DEFAULT_NAMES};
+const PP_VERSION='v1.2.0';
 const CSV_COLS=['Name','Date','Experiment','Site','Treatment','Exposure_Days','Plate','Height (cm)','Latitude','Longitude','Depth','Camera','Photographer','Water quality','Strobes','Framing gear used','White balance card','Comments'];
 
 let inDir=null,outDir=null,zip=null;
@@ -776,7 +889,7 @@ function renderStepGo(){
   if(curScreen==='config'){mk(t('next'),()=>{
     const exp=document.getElementById('cfgExp');
     if(!exp.value.trim()){exp.classList.add('missing');exp.focus();toast(t('needExp'));return;}
-    exp.classList.remove('missing');rememberLastPos();gotoTriage();},true);}
+    exp.classList.remove('missing');if(!opticsValidate())return;rememberLastPos();gotoTriage();},true);}
   else if(curScreen==='triage'){mk(t('skipTriage'),()=>{triageUsed=false;gotoSelect();});mk(t('next'),()=>{applyTriage();gotoSelect();},true);}
   else if(curScreen==='select'){mk(t('toCrop'),()=>{startCrop();},true);}
   else if(curScreen==='crop'){mk(t('step5')+' ▶',()=>{gotoFinish();},true);}
@@ -846,7 +959,8 @@ async function afterFolders(){
   let gps=null,cam='',date='',k=0;
   for(const f of files){
     const ex=await readExifOf(f);
-    f.hora=ex.time||'';f.date=ex.date||'';
+    f.hora=ex.time||'';f.date=ex.date||'';f.cap=capFromExif(ex);
+    if(!detectedFov && ex.fovDiag) detectedFov=ex.fovDiag;
     if(!gps && ex.lat!=null) gps=[ex.lat,ex.lon];
     if(!cam && ex.camera) cam=ex.camera;
     if(!date && ex.date) date=ex.date;
@@ -868,7 +982,7 @@ async function afterFolders(){
         gpsHintState='none+last';
       }}catch(e){}
   }
-  renderGpsHint();
+  renderGpsHint();opticsSync();
 }
 
 /* ============================ EXIF ============================ */
@@ -884,6 +998,7 @@ async function readExifOf(f){
   }catch(e){return {};}
 }
 function readExif(dv){
+  let res={},pano=false;const gp=[];
   try{
     if(dv.getUint16(0)!==0xFFD8)return {};
     let o=2,len=dv.byteLength;
@@ -893,11 +1008,20 @@ function readExif(dv){
       if(mk===0xDA||mk===0xD9)break;
       const size=dv.getUint16(o+2);
       if(mk===0xE1 && dv.getUint32(o+4)===0x45786966)
-        return parseExifTiff(dv,o+10,Math.min(o+2+size,len));
+        res=parseExifTiff(dv,o+10,Math.min(o+2+size,len));
+      else if(mk===0xE1 && !pano){
+        // XMP packet: a stitched mosaic carries Photoshop's panorama profile
+        let x='';const e2=Math.min(o+2+size,len);for(let k=o+4;k<e2;k++)x+=String.fromCharCode(dv.getUint8(k));
+        if(x.startsWith('http://ns.adobe.com/xap/1.0/') && /photoshop\/1\.0\/panorama-profile|panorama:/.test(x))pano=true;
+      }
+      else if(mk===0xE6 && size>12 && o+10<len && dv.getUint32(o+4)===0x476F5072 && dv.getUint16(o+8)===0x6F00)
+        gp.push([o+10,Math.min(o+2+size,len)]);       // GoPro metadata (GPMF)
       o+=2+size;
     }
   }catch(e){}
-  return {};
+  if(pano)res.panorama=true;
+  if(gp.length){try{const g=gpmfScan(dv,gp);if(g.fov)res.fovDiag=g.fov;if(g.mode)res.fovMode=g.mode;}catch(e){}}
+  return res;
 }
 function parseExifTiff(dv,base,end){
   const res={};
@@ -977,6 +1101,170 @@ async function readBitmap(fileObj){
   }catch(e){}
   try{return await createImageBitmap(file,opts);}
   catch(e){return await createImageBitmap(file,{imageOrientation:'from-image'});}
+}
+
+/* ============================ ÓPTICA: REFRAÇÃO E LENTE (v1.2.0) ============================ */
+// A camera behind a flat port under water does not image as a pinhole: rays bend at the port and
+// magnification grows away from the image centre (pincushion distortion). Rectilinear ("Linear")
+// camera modes are calibrated for air and do not remove it. For a rectilinear camera of focal
+// length f (pixels) close behind a thin flat port, a point at radius r_d from the image centre
+// belongs at   r_u = n f tan(asin(sin(atan(r_d / f)) / n)),   n = refractive index of the water.
+// Nothing is fitted: f follows from the diagonal field of view the camera records in each file
+// (GoPro GPMF 'ZFOV'), or from a value typed by the operator. For lenses that are not rectilinear
+// a two-term radial polynomial can be entered instead:  r_u = r_d (1 + k1 q^2 + k2 q^4),
+// q = r_d / (half-diagonal). Clicked corners and output pixels pass through the same correction,
+// and its parameters are written to the manifest, so re-derivation stays exact.
+
+// GoPro metadata (GPMF) travels in JPEG APP6 segments tagged 'GoPro\0', as nested key-length-value
+// records: 4-char key, 1-byte type, 1-byte sample size, uint16 repeat, payload padded to 4 bytes.
+function gpmfScan(dv,ranges){
+  let n=0;for(const r of ranges)n+=r[1]-r[0];
+  const u=new Uint8Array(n);let k=0;
+  for(const r of ranges){u.set(new Uint8Array(dv.buffer,dv.byteOffset+r[0],r[1]-r[0]),k);k+=r[1]-r[0];}
+  const v=new DataView(u.buffer);const out={};
+  (function walk(a,b,depth){
+    let i=a;
+    while(i+8<=b){
+      let key='';
+      for(let j=0;j<4;j++){const c=u[i+j];if(c<32||c>126)return;key+=String.fromCharCode(c);}
+      const ty=u[i+4],len=u[i+5]*v.getUint16(i+6),d=i+8;
+      if(d+len>b)return;
+      if(ty===0){if(depth<8)walk(d,d+len,depth+1);}
+      else if(key==='ZFOV'&&ty===0x66&&len>=4&&out.fov==null){const f=v.getFloat32(d);if(f>20&&f<179)out.fov=f;}
+      else if(key==='VFOV'&&ty===0x63&&len>=1&&out.mode==null)out.mode=String.fromCharCode(u[d]);
+      i=d+(((len+3)>>2)<<2);
+    }
+  })(0,n,0);
+  return out;
+}
+
+const MEDIA={air:1,sea:1.34,fresh:1.333};
+const HALF_DIAG_35=21.6333;              // half-diagonal of the 36 x 24 mm frame, for 35 mm-equivalent focal lengths
+let detectedFov=null;                    // first diagonal field of view found in the campaign's files
+function opticsCfg(){
+  const g=id=>document.getElementById(id);
+  const medium=g('cfgMedium').value;
+  let n=MEDIA[medium];if(medium==='other')n=parseFloat(g('cfgRefN').value);
+  return {medium,n:(isFinite(n)&&n>=1&&n<2.5)?n:NaN,lens:g('cfgLensModel').value,
+    k1:parseFloat(g('cfgK1').value)||0,k2:parseFloat(g('cfgK2').value)||0,
+    fovSel:g('cfgFovSel').value,fovVal:parseFloat(g('cfgFovVal').value)};
+}
+// Diagonal field of view (degrees, in air) to use for one photograph, and where it came from.
+function fovFor(perPhotoFov,o){
+  o=o||opticsCfg();
+  if(o.fovSel==='fov'){return (o.fovVal>1&&o.fovVal<179)?{fov:o.fovVal,src:'user'}:null;}
+  if(o.fovSel==='f35'){return (o.fovVal>0)?{fov:2*Math.atan(HALF_DIAG_35/o.fovVal)*180/Math.PI,src:'user-f35'}:null;}
+  if(perPhotoFov)return {fov:perPhotoFov,src:'file'};
+  if(detectedFov)return {fov:detectedFov,src:'campaign'};
+  return null;
+}
+// Correction for a W x H working image. null = none; {model:'error'} = under water but no field of view.
+function makeCorr(W,H,p){
+  const R=0.5*Math.hypot(W,H),cx=W/2,cy=H/2;
+  if(p.model==='radial')return {model:'radial',k1:+p.k1||0,k2:+p.k2||0,R,cx,cy};
+  // the field of view is rounded to 5 decimals here, the precision written to the manifest, so that a
+  // re-derivation from the manifest uses exactly the same focal length
+  const fov=Math.round(+p.fov*1e5)/1e5;
+  if(p.model==='flatport'&&p.n>1&&fov>1&&fov<179)return {model:'flatport',n:+p.n,fov,f:R/Math.tan(fov*Math.PI/360),R,cx,cy};
+  return null;
+}
+function buildCorr(W,H,perPhotoFov){
+  const o=opticsCfg();let c=null;
+  if(o.lens==='radial')c=makeCorr(W,H,{model:'radial',k1:o.k1,k2:o.k2});
+  else if(o.n>1.0005){
+    const fv=fovFor(perPhotoFov,o);
+    if(!fv)return {model:'error',medium:o.medium,n:o.n};
+    c=makeCorr(W,H,{model:'flatport',n:o.n,fov:fv.fov});c.fovSrc=fv.src;
+  }
+  if(c){c.medium=o.medium;if(c.model==='radial')c.n=o.n;}
+  return c;
+}
+function corrR(c,rd){                    // raw radius -> corrected radius
+  if(c.model==='flatport'){const s=Math.sin(Math.atan(rd/c.f))/c.n;return c.n*c.f*Math.tan(Math.asin(s));}
+  const q=rd/c.R,q2=q*q;return rd*(1+c.k1*q2+c.k2*q2*q2);
+}
+function corrUnd(c,p){                   // raw image point -> corrected point
+  if(!c)return [p[0],p[1]];
+  const dx=p[0]-c.cx,dy=p[1]-c.cy,r=Math.hypot(dx,dy);if(r<1e-9)return [p[0],p[1]];
+  const k=corrR(c,r)/r;return [c.cx+dx*k,c.cy+dy*k];
+}
+// Inverse (corrected -> raw) through a table of the ratio r_d / r_u, uniform in r_u. The forward
+// function is sampled out to 1.3 half-diagonals; it must be monotonic there, which every physical
+// flat port is and which is checked for user-typed polynomial coefficients.
+function corrLUT(c){
+  if(c._lut)return c._lut;
+  const N=4096,Rmax=1.3*c.R,ru=new Float64Array(N+1);let mono=true;
+  for(let i=0;i<=N;i++){ru[i]=corrR(c,i*Rmax/N);if(i&&!(ru[i]>ru[i-1]))mono=false;}
+  const M=4096,ruMax=ru[N],tab=new Float64Array(M+2);let j=0;
+  for(let m=1;m<=M;m++){const tt=m*ruMax/M;while(j<N-1&&ru[j+1]<tt)j++;
+    const a=ru[j],b=ru[j+1];tab[m]=((j+(b>a?(tt-a)/(b-a):0))*Rmax/N)/tt;}
+  tab[0]=tab[1];tab[M+1]=tab[M];
+  c._lut={tab,inv:M/ruMax,M,mono:mono&&isFinite(ruMax)&&ruMax>0};return c._lut;
+}
+function corrDis(c,p){                   // corrected point -> raw image point
+  if(!c)return [p[0],p[1]];
+  const L=corrLUT(c),dx=p[0]-c.cx,dy=p[1]-c.cy,x=Math.hypot(dx,dy)*L.inv;
+  let k;if(x>=L.M)k=L.tab[L.M];else{const i=x|0;k=L.tab[i]+(L.tab[i+1]-L.tab[i])*(x-i);}
+  return [c.cx+dx*k,c.cy+dy*k];
+}
+// What goes into the manifest for one crop.
+function corrRecord(c,o){
+  o=o||opticsCfg();
+  const r={refrModel:'none',medium:o.medium||'',n:isFinite(o.n)?o.n:'',fovDiagDeg:'',fovSource:'',fPx:'',cx:'',cy:'',k1:'',k2:''};
+  if(c&&c.model==='flatport'){r.refrModel='flatport';r.n=c.n;r.fovDiagDeg=+c.fov.toFixed(5);r.fovSource=c.fovSrc||'';r.fPx=+c.f.toFixed(2);r.cx=c.cx;r.cy=c.cy;}
+  else if(c&&c.model==='radial'){r.refrModel='radial';r.k1=c.k1;r.k2=c.k2;r.cx=c.cx;r.cy=c.cy;}
+  return r;
+}
+const REFR_COLS=['refr_model','medium','n','fov_diag_deg','fov_source','f_px','cx','cy','k1','k2'];
+function refrCells(m){return [m.refrModel||'none',m.medium||'',m.n??'',m.fovDiagDeg??'',m.fovSource||'',m.fPx??'',m.cx??'',m.cy??'',m.k1??'',m.k2??''];}
+
+// ---- step 1: optics card ----
+function opticsFill(){
+  const g=id=>document.getElementById(id);
+  const med=g('cfgMedium'),cur=med.value;med.innerHTML='';
+  [['',t('medChoose')],['air',t('medAir')],['sea',t('medSea')],['fresh',t('medFresh')],['other',t('medOther')]].forEach(a=>{
+    const o=document.createElement('option');o.value=a[0];o.textContent=a[1];med.appendChild(o);});
+  med.value=cur;opticsSync();
+}
+function opticsSync(){
+  const g=id=>document.getElementById(id),o=opticsCfg();
+  const radial=o.lens==='radial',water=!radial&&o.medium&&o.medium!=='air';
+  g('cfgNWrap').style.display=o.medium==='other'?'':'none';
+  g('cfgFovWrap').style.display=water?'':'none';
+  g('cfgFovValWrap').style.display=(water&&o.fovSel!=='auto')?'':'none';
+  g('cfgFovValLab').textContent=o.fovSel==='f35'?t('cfgF35Lab'):t('cfgFovLab');
+  g('cfgKWrap').style.display=radial?'':'none';
+  g('cfgFovSrc').textContent=detectedFov?(t('fovDetected')+detectedFov.toFixed(2)+'°'):(water&&o.fovSel==='auto'?t('fovNone'):'');
+  g('cfgFovSrc').style.color=detectedFov?'var(--teal)':'var(--warn)';
+  if(o.medium)g('cfgMedium').classList.remove('missing');
+}
+function opticsRemember(){
+  const o=opticsCfg();
+  try{localStorage.setItem('plateprep_optics',JSON.stringify({medium:o.medium,n:document.getElementById('cfgRefN').value,lens:o.lens,k1:document.getElementById('cfgK1').value,k2:document.getElementById('cfgK2').value}));}catch(e){}
+}
+function opticsRestore(){
+  try{const s=JSON.parse(localStorage.getItem('plateprep_optics')||'null');if(!s)return;
+    const g=id=>document.getElementById(id);
+    if(s.medium)g('cfgMedium').value=s.medium;if(s.n)g('cfgRefN').value=s.n;
+    if(s.lens)g('cfgLensModel').value=s.lens;if(s.k1!=null)g('cfgK1').value=s.k1;if(s.k2!=null)g('cfgK2').value=s.k2;
+  }catch(e){}
+  opticsSync();
+}
+// Step 1 cannot be left without saying where the photographs were taken: there is no silent default.
+function opticsValidate(){
+  const g=id=>document.getElementById(id),o=opticsCfg();
+  if(!o.medium){g('cfgMedium').classList.add('missing');g('cfgMedium').focus();toast(t('needMedium'));return false;}
+  if(!(o.n>=1)){g('cfgRefN').focus();toast(t('needN'));return false;}
+  if(o.lens==='radial'){const c=makeCorr(1000,800,{model:'radial',k1:o.k1,k2:o.k2});if(!corrLUT(c).mono){g('cfgK1').focus();toast(t('badK'));return false;}}
+  else if(o.n>1.0005&&!fovFor(null,o)){g('cfgFovSel').focus();toast(t('needFov'));return false;}
+  opticsRemember();return true;
+}
+function opticsLabel(c){
+  const o=opticsCfg();
+  if(c&&c.model==='error')return t('optErr');
+  if(c&&c.model==='flatport')return t('optFlat')(c.n,c.fov,t('fovSrcName')[c.fovSrc]||c.fovSrc);
+  if(c&&c.model==='radial')return t('optRadial')(c.k1,c.k2);
+  return t('optNone')(o.medium);
 }
 
 /* ============================ CLIMA (Open-Meteo) ============================ */
@@ -1110,9 +1398,19 @@ function galGo(d){const np=Math.min(galPages()-1,Math.max(0,galPage+d));if(np!==
 function galSetAll(v){files.forEach(f=>f.use=v);galRenderPage();updateGalCount();}
 
 /* ============================ NOMENCLATURA / CSV ============================ */
-function fnameRE(){return new RegExp('^(?:Placa|Plate)(\\d+)_T(\\w)_([A-Za-z]+\\d*)_(\\d{4})_(\\d{2})_(\\d{2})_(\\d+)(?:\\s*\\(\\d+\\))?\\.(jpg|jpeg|png)$','i');}
+// Capture type (v1.2.0): optional suffix after the sequence. No suffix = in-water photo (the
+// original convention, so every older name stays valid); _LF = single photo taken in the lab;
+// _LM = lab mosaic (several photos stitched, e.g. Photoshop Photomerge).
+const CAPTURES=['','LF','LM'];
+function fnameRE(){return new RegExp('^(?:Placa|Plate)(\\d+)_T(\\w)_([A-Za-z]+\\d*)_(\\d{4})_(\\d{2})_(\\d{2})_(\\d+)(?:_(LF|LM))?(?:\\s*\\(\\d+\\))?\\.(jpg|jpeg|png)$','i');}
 function parseName(n){const m=n.match(fnameRE());if(!m)return null;
-  return{plate:+m[1],tt:m[2].toUpperCase(),exp:m[3],date:`${m[4]}-${m[5]}-${m[6]}`,seq:+m[7]};}
+  return{plate:+m[1],tt:m[2].toUpperCase(),exp:m[3],date:`${m[4]}-${m[5]}-${m[6]}`,seq:+m[7],cap:(m[8]||'').toUpperCase()};}
+// Capture type guessed from the photo's own metadata: a stitched panorama (XMP panorama profile)
+// is a lab mosaic; a GoPro frame is an in-water photo; any other camera is a lab photo. The guess
+// only pre-selects the field — the operator confirms it in the crop bar.
+function capFromExif(ex){if(!ex)return'';if(ex.panorama)return'LM';
+  if(/gopro/i.test(ex.camera||''))return'';return ex.camera?'LF':'';}
+function capSuffix(c){return c?'_'+c:'';}
 function daysSince(date){const inst=cfgVal('cfgInstall');if(!inst||!date)return'';
   const a=new Date(inst+'T00:00:00'),b=new Date(date+'T00:00:00');return Math.round((b-a)/86400000);}
 function weatherNote(){return I18N[LANG].weatherNote(cfgVal('cfgAir'),cfgVal('cfgCond'),cfgVal('cfgWater'));}
@@ -1124,7 +1422,7 @@ function buildRow(name){
     'Height (cm)':(name in heightByOut?heightByOut[name]:plateSizeCm()),
     'Latitude':cfgVal('cfgLat'),'Longitude':cfgVal('cfgLon'),'Depth':depthValue(),
     'Camera':(cameraByOut[name]||cameraValue('')),'Photographer':(photogByOut[name]||cfgVal('cfgPhotog')),
-    'Water quality':'','Strobes':'','Framing gear used':'','White balance card':'',
+    'Water quality':'','Strobes':'','Framing gear used':(info.cap?t('capCsv')[info.cap]:''),'White balance card':'',
     'Comments':(name in notesByOut?notesByOut[name]:weatherNote())};
 }
 function csvEsc(v){const s=String(v==null?'':v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
@@ -1151,7 +1449,7 @@ function triageCSV(){
 }
 
 /* ============================ BARRA DO RECORTE ============================ */
-function gpEls(){return {exp:document.getElementById('gpExp'),day:document.getElementById('gpDay'),plate:document.getElementById('gpPlate'),treat:document.getElementById('gpTreat'),seq:document.getElementById('gpSeq'),name:document.getElementById('gpName'),wrap:document.querySelector('#gpbar .gphi')};}
+function gpEls(){return {exp:document.getElementById('gpExp'),day:document.getElementById('gpDay'),plate:document.getElementById('gpPlate'),treat:document.getElementById('gpTreat'),seq:document.getElementById('gpSeq'),cap:document.getElementById('gpCap'),name:document.getElementById('gpName'),wrap:document.querySelector('#gpbar .gphi')};}
 function gpFillPlateOptions(){
   const e=gpEls();const cur=e.plate.value;e.plate.innerHTML='';
   const o0=document.createElement('option');o0.value='';o0.textContent=t('gpChoose');e.plate.appendChild(o0);
@@ -1177,29 +1475,34 @@ function gpUpdate(recomputeSeq){const e=gpEls();
   e.treat.value=(TREAT_NAMES[s.tt]||'')+' (T'+s.tt+')';
   if(recomputeSeq)e.seq.value=String(gpNextSeq(s.stem)).padStart(2,'0');
   const seq=String(Math.max(1,+e.seq.value||1)).padStart(2,'0');
-  e.name.classList.remove('bad');e.name.textContent=s.stem+seq+'.JPG';}
-function gpBuildName(){if(gpLocked)return gpLocked;const s=gpStem();if(!s)return null;const seq=String(Math.max(1,+gpEls().seq.value||1)).padStart(2,'0');return s.stem+seq+'.JPG';}
+  e.name.classList.remove('bad');e.name.textContent=s.stem+seq+capSuffix(e.cap.value)+'.JPG';}
+function gpBuildName(){if(gpLocked)return gpLocked;const s=gpStem();if(!s)return null;const e=gpEls();const seq=String(Math.max(1,+e.seq.value||1)).padStart(2,'0');return s.stem+seq+capSuffix(e.cap.value)+'.JPG';}
 function gpOnPhoto(f){
   const info=parseName(f.name);const e=gpEls();
   e.exp.value=cfgVal('cfgExp');
   if(info){gpLocked=f.name;e.day.value=info.date;e.plate.value=String(info.plate);
-    e.seq.value=String(info.seq).padStart(2,'0');gpUpdate(false);}
+    e.seq.value=String(info.seq).padStart(2,'0');e.cap.value=info.cap;gpUpdate(false);}
   else{
     gpLocked=null;
+    e.cap.value=(f.cap!=null?f.cap:'');
     e.day.value=f.date||cfgVal('cfgDate');
     e.plate.value=(triageUsed&&f.plate!=null)?String(f.plate):'';
     gpUpdate(true);
   }
   document.getElementById('gpNotes').value=weatherNote();
 }
+function gpFillCapOptions(){const e=gpEls();const cur=e.cap.value;e.cap.innerHTML='';
+  CAPTURES.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=t('capOpt')[c];e.cap.appendChild(o);});
+  e.cap.value=cur;}
 function gpInit(){
   const e=gpEls();
-  gpFillPlateOptions();
+  gpFillPlateOptions();gpFillCapOptions();
   // Experimento editável no recorte — sincroniza com a configuração
   e.exp.addEventListener('input',()=>{document.getElementById('cfgExp').value=e.exp.value;gpLocked=null;gpUpdate(true);});
   e.day.addEventListener('change',()=>{gpLocked=null;gpUpdate(true);});
   e.plate.addEventListener('change',()=>{gpLocked=null;gpUpdate(true);e.plate.blur();});
   e.seq.addEventListener('input',()=>{gpLocked=null;gpUpdate(false);});
+  e.cap.addEventListener('change',()=>{gpLocked=null;gpUpdate(false);e.cap.blur();});
   e.seq.addEventListener('blur',()=>{gpLocked=null;e.seq.value=String(Math.max(1,+e.seq.value||1)).padStart(2,'0');gpUpdate(false);});
 }
 
@@ -1325,21 +1628,30 @@ function srcPixels(bx,by,bw,bh){
   _srcCache={bitmap,bx,by,bw,bh,data};
   return data;
 }
-function warpTo(canvas,sz,orderedSrc){
+// v1.2.0: with a correction `corr` (flat-port refraction or radial polynomial) the homography is
+// solved on the CORRECTED corners, and every output sample is mapped output -> corrected image ->
+// raw photograph before sampling. The source bounding box then follows the bowed plate outline.
+function warpTo(canvas,sz,orderedSrc,corr){
   canvas.width=sz;canvas.height=sz;const c=canvas.getContext('2d');
   const dst=[[0,0],[sz,0],[sz,sz],[0,sz]];
-  const M=solveH(dst,orderedSrc);
-  const xs=orderedSrc.map(p=>p[0]),ys=orderedSrc.map(p=>p[1]);
+  if(corr&&corr.model==='error')corr=null;
+  const cornersU=corr?orderedSrc.map(p=>corrUnd(corr,p)):orderedSrc;
+  const M=solveH(dst,cornersU);
+  let outline=orderedSrc;
+  if(corr){outline=[];for(let i=0;i<4;i++){const a=cornersU[i],b=cornersU[(i+1)%4];for(let k=0;k<32;k++)outline.push(corrDis(corr,[a[0]+(b[0]-a[0])*k/32,a[1]+(b[1]-a[1])*k/32]));}}
+  const xs=outline.map(p=>p[0]),ys=outline.map(p=>p[1]);
   const bx=Math.max(0,Math.floor(Math.min(...xs))-2),by=Math.max(0,Math.floor(Math.min(...ys))-2);
   const bx1=Math.min(bitmap.width,Math.ceil(Math.max(...xs))+2),by1=Math.min(bitmap.height,Math.ceil(Math.max(...ys))+2);
   const bw=Math.max(1,bx1-bx),bh=Math.max(1,by1-by);
   const src=srcPixels(bx,by,bw,bh);
   const out=c.createImageData(sz,sz),o=out.data;
   // mean source pixels per output pixel (linear) -> supersample when downsampling
-  const area=Math.abs((xs[0]*ys[1]-xs[1]*ys[0])+(xs[1]*ys[2]-xs[2]*ys[1])+(xs[2]*ys[3]-xs[3]*ys[2])+(xs[3]*ys[0]-xs[0]*ys[3]))/2;
+  const qx=orderedSrc.map(p=>p[0]),qy=orderedSrc.map(p=>p[1]);
+  const area=Math.abs((qx[0]*qy[1]-qx[1]*qy[0])+(qx[1]*qy[2]-qx[2]*qy[1])+(qx[2]*qy[3]-qx[3]*qy[2])+(qx[3]*qy[0]-qx[0]*qy[3]))/2;
   const ss=(Math.sqrt(area)/sz>1.15)?2:1,inv=1/(ss*ss);
   const h00=M[0][0],h01=M[0][1],h02=M[0][2],h10=M[1][0],h11=M[1][1],h12=M[1][2],h20=M[2][0],h21=M[2][1],h22=M[2][2];
   const W1=bw-1,H1=bh-1;
+  const L=corr?corrLUT(corr):null,tab=L?L.tab:null,linv=L?L.inv:0,LM=L?L.M:0,ccx=corr?corr.cx:0,ccy=corr?corr.cy:0;
   for(let y=0;y<sz;y++){
     for(let x=0;x<sz;x++){
       let r=0,g=0,b=0;
@@ -1347,7 +1659,11 @@ function warpTo(canvas,sz,orderedSrc){
         const dx=x+(sx+0.5)/ss,dy=y+(sy+0.5)/ss;
         const d=h20*dx+h21*dy+h22;
         // source coords of this output sample; -0.5 converts to pixel-centre convention, then bbox offset
-        let u=(h00*dx+h01*dy+h02)/d-0.5-bx,v=(h10*dx+h11*dy+h12)/d-0.5-by;
+        let u=(h00*dx+h01*dy+h02)/d,v=(h10*dx+h11*dy+h12)/d;
+        if(tab){const ex=u-ccx,ey=v-ccy,q=Math.sqrt(ex*ex+ey*ey)*linv;let kk;
+          if(q>=LM)kk=tab[LM];else{const qi=q|0;kk=tab[qi]+(tab[qi+1]-tab[qi])*(q-qi);}
+          u=ccx+ex*kk;v=ccy+ey*kk;}
+        u-=0.5+bx;v-=0.5+by;
         if(u<0)u=0;else if(u>W1)u=W1;if(v<0)v=0;else if(v>H1)v=H1;
         const u0=u|0,v0=v|0,u1=u0<W1?u0+1:u0,v1=v0<H1?v0+1:v0,fu=u-u0,fv=v-v0;
         const i00=(v0*bw+u0)*4,i10=(v0*bw+u1)*4,i01=(v1*bw+u0)*4,i11=(v1*bw+u1)*4;
@@ -1376,7 +1692,7 @@ async function rotate90(){
   let nb;try{nb=await createImageBitmap(c);}catch(e){toast('rotate: '+(e&&e.message||e));return;}
   if(bitmap&&bitmap.close){try{bitmap.close();}catch(e){}}
   bitmap=nb;imgW=bitmap.width;imgH=bitmap.height;
-  pts=[];active=-1;updateHint();updatePreview();centerView();
+  pts=[];active=-1;edgeMode=false;edgePts=[];setPhotoCorr();updateHint();updatePreview();centerView();
   toast(t('rotated'));
 }
 function draw(){
@@ -1389,13 +1705,18 @@ function draw(){
   ctx.drawImage(bitmap,o[0],o[1],imgW*view.s,imgH*view.s);
   if(pts.length){
     ctx.lineWidth=2;ctx.strokeStyle='#2f81f7';ctx.fillStyle='rgba(47,129,247,.12)';
-    ctx.beginPath();pts.forEach((p,i)=>{const[x,y]=img2scr(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-    if(pts.length===4)ctx.closePath();ctx.stroke();if(pts.length===4)ctx.fill();
+    const cc=usableCorr();
+    const edgeTo=(a,b)=>{if(!cc){const[x,y]=img2scr(b[0],b[1]);ctx.lineTo(x,y);return;}
+      const ua=corrUnd(cc,a),ub=corrUnd(cc,b);
+      for(let k=1;k<=24;k++){const q=corrDis(cc,[ua[0]+(ub[0]-ua[0])*k/24,ua[1]+(ub[1]-ua[1])*k/24]);const[x,y]=img2scr(q[0],q[1]);ctx.lineTo(x,y);}};
+    ctx.beginPath();pts.forEach((p,i)=>{if(i)edgeTo(pts[i-1],p);else{const[x,y]=img2scr(p[0],p[1]);ctx.moveTo(x,y);}});
+    if(pts.length===4){edgeTo(pts[3],pts[0]);ctx.closePath();}ctx.stroke();if(pts.length===4)ctx.fill();
     pts.forEach((p,i)=>{const[x,y]=img2scr(p[0],p[1]);
-      ctx.beginPath();ctx.arc(x,y,i===active?8:6,0,7);ctx.fillStyle=i===active?'#fff':'#2ea043';ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,i===active?8:6,0,7);ctx.fillStyle=i===active?'#fff':(p.m==='e'?'#f0883e':'#2ea043');ctx.fill();
       ctx.lineWidth=2;ctx.strokeStyle='#0a0d11';ctx.stroke();
       ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.fillText(i+1,x+9,y-9);});
   }
+  if(edgePts.length||pts.some(p=>p.m==='e'))drawEdgeMarks();
   drawLoupe();
 }
 function drawLoupe(){
@@ -1412,7 +1733,7 @@ function drawLoupe(){
   loupe.style.left=lx+'px';loupe.style.top=ly+'px';
 }
 function updatePreview(){
-  if(pts.length===4){const o=orderPts(pts);warpTo(prev,300,o);}
+  if(pts.length===4){const o=orderPts(pts);warpTo(prev,300,o,photoCorr);}
   else{pctx.clearRect(0,0,300,300);}
 }
 cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.inside=true;
@@ -1426,7 +1747,8 @@ cv.addEventListener('mousedown',e=>{
   if(e.altKey){panning=true;cv.style.cursor='grabbing';e.preventDefault();return;}
   const[ix,iy]=scr2img(mouse.x,mouse.y);
   let hit=-1,hd=14/view.s;for(let i=0;i<pts.length;i++){if(Math.hypot(pts[i][0]-ix,pts[i][1]-iy)<hd){hit=i;break;}}
-  if(hit>=0){active=hit;dragging=true;draw();return;}
+  if(hit>=0&&!edgeMode){active=hit;dragging=true;draw();return;}
+  if(edgeMode){edgeClick(clamp(ix,0,imgW),clamp(iy,0,imgH));return;}
   if(pts.length<4){pts.push([clamp(ix,0,imgW),clamp(iy,0,imgH)]);active=pts.length-1;updateHint();updatePreview();draw();}
 });
 window.addEventListener('mouseup',()=>{dragging=false;panning=false;cv.style.cursor='crosshair';});
@@ -1452,10 +1774,12 @@ window.addEventListener('keydown',e=>{
   if(e.repeat)return;
   else if(e.key==='Backspace'){e.preventDefault();undo();}
   else if(e.key==='Escape'){resetPts();}
+  else if(e.key==='e'||e.key==='E'){edgeToggle();}
   else if(e.key==='s'||e.key==='S'){skip();}
   else if(e.key==='c'||e.key==='C'){centerView();}
   else if(e.key==='r'||e.key==='R'){rotate90();}
   if(active>=0&&pts[active]&&e.key.startsWith('Arrow')){e.preventDefault();const d=e.shiftKey?5:1;
+    delete pts[active].m;delete pts[active].ep;       // a nudged corner is a clicked corner
     if(e.key==='ArrowLeft')pts[active][0]-=d;if(e.key==='ArrowRight')pts[active][0]+=d;
     if(e.key==='ArrowUp')pts[active][1]-=d;if(e.key==='ArrowDown')pts[active][1]+=d;
     updatePreview();draw();}
@@ -1464,6 +1788,12 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 
 /* ============================ FLUXO DO RECORTE ============================ */
 let cropList=[];
+let photoCorr=null,photoFov=null,curSrcDate='',curSrcTime='';
+function setPhotoCorr(){
+  photoCorr=(imgW&&imgH)?buildCorr(imgW,imgH,photoFov):null;
+  const el=document.getElementById('curOptics');if(el)el.textContent=bitmap?opticsLabel(photoCorr):'';
+  if(bitmap){updatePreview();draw();}
+}
 async function startCrop(){
   const sel=files.filter(f=>f.use);
   if(!sel.length){alert(t('selNeedOne'));return;}
@@ -1481,7 +1811,7 @@ async function loadCurrent(){
   const cm=document.getElementById('curMeta');
   cm.textContent=gpLocked?t('gpLockedNote'):(triageUsed&&f.plate!=null?t('gpFromTriage'):t('gpCheck'));
   if(bitmap&&bitmap.close){try{bitmap.close();}catch(e){}}
-  bitmap=null;pts=[];active=-1;updateHint();updatePreview();
+  bitmap=null;pts=[];active=-1;edgeMode=false;edgePts=[];document.getElementById('btnEdge').classList.remove('on');updateHint();updatePreview();
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   ctx.fillStyle='#8a97a6';ctx.font='16px sans-serif';ctx.fillText(t('loading'),20,30);
   let bmp;
@@ -1495,6 +1825,8 @@ async function loadCurrent(){
   }
   if(myTok!==loadToken){if(bmp&&bmp.close)try{bmp.close();}catch(e){}return;}
   bitmap=bmp;imgW=bitmap.width;imgH=bitmap.height;
+  photoFov=(lastExif&&lastExif.fovDiag)||null;curSrcDate=(lastExif&&lastExif.date)||'';curSrcTime=(lastExif&&lastExif.time)||'';
+  setPhotoCorr();
   centerView();resetPts();draw();updateCounter();
   curCamera=(lastExif&&lastExif.camera)||'';curFileDims=lastFileDims;
   cm.textContent+=' · '+(curCamera?(t('camExif')+curCamera):t('camNoExif'));
@@ -1505,11 +1837,13 @@ function updateCounter(){document.getElementById('counter').textContent=`${idx+1
 function updateHint(){const n=pts.length;
   document.querySelectorAll('.cchip').forEach((c,i)=>{c.classList.toggle('set',i<n);c.classList.toggle('active',i===n);});
   const h=document.getElementById('hint');h.style.display='block';
-  if(n<4)h.textContent=t('clickCorner')(n);
+  if(edgeMode)h.innerHTML=t('edgeHint')(edgePts.length);
+  else if(n<4)h.textContent=t('clickCorner')(n);
   else h.innerHTML=t('corners4');
 }
-function resetPts(){pts=[];active=-1;updateHint();updatePreview();draw();}
-function undo(){if(pts.length){pts.pop();active=pts.length-1;updateHint();updatePreview();draw();}}
+function resetPts(){pts=[];active=-1;edgeMode=false;edgePts=[];const b=document.getElementById('btnEdge');if(b)b.classList.remove('on');updateHint();updatePreview();draw();}
+function undo(){if(edgeMode&&edgePts.length){edgePts.pop();updateHint();draw();return;}
+  if(pts.length){pts.pop();active=pts.length-1;updateHint();updatePreview();draw();}}
 function skip(){if(saving)return;skipCount++;if(idx<cropList.length-1){idx++;loadCurrent();}else toast(t('endList'));}
 function goPrev(){if(saving)return;if(idx>0){idx--;loadCurrent();}}
 
@@ -1531,9 +1865,13 @@ async function saveNext(){
   if(saving)return;
   if(!bitmap){toast(t('waitLoad'));return;}
   if(pts.length!==4){toast(t('need4'));return;}
+  if(photoCorr&&photoCorr.model==='error'){toast(t('needFov'));return;}
   saving=true;
   try{
-    const f=cropList[idx];const sz=S();const o=orderPts(pts);
+    const f=cropList[idx];const sz=S();
+    // v1.2.0: corners are snapped to whole source pixels before rendering, so the integer corners in the
+    // manifest reproduce the crop exactly on re-derivation.
+    const o=orderPts(pts).map(p=>{const q=[Math.round(p[0]),Math.round(p[1])];if(p.m){q.m=p.m;q.ep=p.ep;}return q;});
     let outName=gpBuildName();
     if(!outName){toast(t('needFields'));saving=false;return;}
     const info=parseName(outName);let base=outName.replace(/\.[^.]+$/,'');
@@ -1543,9 +1881,11 @@ async function saveNext(){
       if(choice==='discard'){if(idx<cropList.length-1){idx++;await loadCurrent();}else toast(t('endList'));saving=false;return;}
       if(choice==='new')outName=nextFreeName(base);
     }
-    const tmp=document.createElement('canvas');warpTo(tmp,sz,o);
+    const tmp=document.createElement('canvas');warpTo(tmp,sz,o,photoCorr);
     const pxPerCm=sz/plateSizeCm();
-    const blob=await stampJpegScale(await new Promise(r=>tmp.toBlob(r,'image/jpeg',0.95)),pxPerCm);
+    const camOut=cameraValue(curCamera);
+    const fin=await finishJpeg(tmp,pxPerCm,{src:f.name,camera:camOut,date:curSrcDate,time:curSrcTime});
+    const blob=fin.blob;
     if(outDir)await writeBlobTo(outName,blob);else if(zip)zip.file(outName,blob);
     const obase=outName.replace(/\.[^.]+$/,'');done[obase]=true;
     if(!savedOrder.includes(outName))savedOrder.push(outName);
@@ -1556,7 +1896,10 @@ async function saveNext(){
     manifest[outName]={outName,corners:o.map(p=>[Math.round(p[0]),Math.round(p[1])]),natW:imgW,natH:imgH,
       fileW:curFileDims?curFileDims.w:'',fileH:curFileDims?curFileDims.h:'',size:sz,
       plateCm:plateSizeCm(),pxPerCm:+pxPerCm.toFixed(3),
-      exp:info?info.exp:'',plate:info?info.plate:'',tt:info?info.tt:'',date:info?info.date:'',seq:info?info.seq:'',src:f.name};
+      exp:info?info.exp:'',plate:info?info.plate:'',tt:info?info.tt:'',date:info?info.date:'',seq:info?info.seq:'',src:f.name,
+      cap:info?(info.cap||''):'',camera:camOut,srcDate:curSrcDate,srcTime:curSrcTime,uuid:fin.uuid,sha256:fin.sha256,
+      cornerSrc:o.map(p=>p.m==='e'?'edges':'click').join('|'),...corrRecord(usableCorr())};
+    {const ce={};o.forEach((p,i)=>{if(p.m==='e'&&p.ep)ce[i]=p.ep;});if(Object.keys(ce).length)manifest[outName].cornerEdges=ce;}
     updateCounter();
     await writeMetaCSV();
     if(idx<cropList.length-1){idx++;await loadCurrent();}
@@ -1589,8 +1932,290 @@ function askExisting(name){
 }
 function toast(m){const el=document.getElementById('toast');el.textContent=m;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(()=>el.style.display='none',2600);}
 
+/* ============================ CANTO POR ARESTAS (v1.2.0) ============================ */
+// When growth or the mounting hides a corner but the two plate edges that meet at it are visible,
+// the corner can be placed at the intersection of those edges: two clicks on each edge. The
+// intersection is taken in the corrected geometry (where plate edges are straight) and mapped back
+// to the photograph, so it is consistent with the clicked corners. The manifest records which
+// corners were derived this way and the four edge points of each.
+let edgeMode=false,edgePts=[];
+function usableCorr(){return (photoCorr&&photoCorr.model!=='error')?photoCorr:null;}
+function edgeToggle(on){
+  if(on===undefined)on=!edgeMode;
+  if(on&&pts.length>=4){toast(t('edgeFull'));return;}
+  edgeMode=!!on;edgePts=[];
+  const b=document.getElementById('btnEdge');if(b)b.classList.toggle('on',edgeMode);
+  updateHint();draw();
+}
+function edgeClick(ix,iy){
+  edgePts.push([ix,iy]);
+  if(edgePts.length<4){updateHint();draw();return;}
+  const c=usableCorr(),U=edgePts.map(p=>corrUnd(c,p));
+  const d1=[U[1][0]-U[0][0],U[1][1]-U[0][1]],d2=[U[3][0]-U[2][0],U[3][1]-U[2][1]];
+  const den=d1[0]*d2[1]-d1[1]*d2[0],l1=Math.hypot(d1[0],d1[1]),l2=Math.hypot(d2[0],d2[1]);
+  if(!(l1>3&&l2>3)||Math.abs(den)/(l1*l2)<0.17){          // points too close, or edges within ~10 degrees of parallel
+    edgePts=[];toast(t('edgeParallel'));updateHint();draw();return;}
+  const s=((U[2][0]-U[0][0])*d2[1]-(U[2][1]-U[0][1])*d2[0])/den;
+  const X=corrDis(c,[U[0][0]+s*d1[0],U[0][1]+s*d1[1]]);
+  const p=[X[0],X[1]];p.m='e';p.ep=edgePts.map(q=>[Math.round(q[0]),Math.round(q[1])]);
+  pts.push(p);active=pts.length-1;edgeMode=false;edgePts=[];
+  const b=document.getElementById('btnEdge');if(b)b.classList.remove('on');
+  if(X[0]<0||X[1]<0||X[0]>imgW||X[1]>imgH)toast(t('edgeOutside'));
+  updateHint();updatePreview();draw();
+}
+function drawEdgeMarks(){
+  const sq=(p,col)=>{const a=img2scr(p[0],p[1]);ctx.fillStyle=col;ctx.fillRect(a[0]-4,a[1]-4,8,8);ctx.strokeStyle='#0a0d11';ctx.lineWidth=1;ctx.strokeRect(a[0]-4,a[1]-4,8,8);};
+  const seg=(p,q)=>{const a=img2scr(p[0],p[1]),b=img2scr(q[0],q[1]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();};
+  ctx.save();ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.strokeStyle='#f0883e';
+  pts.forEach(p=>{if(p.m==='e'&&p.ep){seg(p.ep[0],p);seg(p.ep[2],p);}});
+  if(edgePts.length>=2)seg(edgePts[0],edgePts[1]);
+  if(edgePts.length>=4)seg(edgePts[2],edgePts[3]);
+  ctx.setLineDash([]);
+  pts.forEach(p=>{if(p.m==='e'&&p.ep)p.ep.forEach(q=>sq(q,'#f0883e'));});
+  edgePts.forEach(q=>sq(q,'#ffd33d'));
+  ctx.restore();
+}
+
+/* ============================ IDENTIDADE DO ARQUIVO: UUID, EXIF, SHA-256 (v1.2.0) ============================ */
+// Every crop gets a random UUID, written into its EXIF (ImageUniqueID) together with the date and
+// camera of the source photograph, and a SHA-256 of the finished file. These are what an iFDO
+// needs to point at an image unambiguously; they are also recorded in the manifest.
+function uuid4(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  const b=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);else for(let i=0;i<16;i++)b[i]=Math.random()*256|0;
+  b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function sha256js(u8){                   // fallback when SubtleCrypto is not available (non-secure context)
+  const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const L=u8.length,N=((L+9+63)>>6)<<6,m=new Uint8Array(N);m.set(u8);m[L]=0x80;
+  const dv=new DataView(m.buffer);dv.setUint32(N-8,Math.floor(L/0x20000000));dv.setUint32(N-4,(L<<3)>>>0);
+  const w=new Uint32Array(64);
+  for(let o=0;o<N;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];
+      w[i]=(w[i-16]+((a>>>7|a<<25)^(a>>>18|a<<14)^(a>>>3))+w[i-7]+((b>>>17|b<<15)^(b>>>19|b<<13)^(b>>>10)))>>>0;}
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+w[i])>>>0;
+      const t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&b)^(a&c)^(b&c)))>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return [...H].map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function sha256Hex(blob){
+  const buf=await blob.arrayBuffer();
+  try{if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch(e){}
+  return sha256js(new Uint8Array(buf));
+}
+// Minimal EXIF (APP1) block: IFD0 {ImageDescription, Make, Model, Software, ExifIFD} and
+// ExifIFD {DateTimeOriginal, ImageUniqueID}. Big-endian TIFF; values longer than 4 bytes go after their IFD.
+function exifSegment(o){
+  const enc=s=>{const a=[];s=String(s);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a.push(c>=32&&c<127?c:63);}a.push(0);return a;};
+  const A=[],E=[];
+  if(o.desc)A.push([0x010E,2,enc(o.desc)]);if(o.make)A.push([0x010F,2,enc(o.make)]);if(o.model)A.push([0x0110,2,enc(o.model)]);
+  A.push([0x0131,2,enc(o.software)]);
+  if(o.dto)E.push([0x9003,2,enc(o.dto)]);E.push([0xA420,2,enc(o.uid)]);
+  const pad=v=>v.length+(v.length&1);
+  const exifOff=8+2+12*(A.length+1)+4+A.reduce((s,e)=>s+(e[2].length>4?pad(e[2]):0),0);
+  A.push([0x8769,4,exifOff]);
+  const b=[0x4D,0x4D,0,42,0,0,0,8];
+  const u16=v=>b.push((v>>8)&255,v&255),u32=v=>b.push((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255);
+  const ifd=ents=>{let off=b.length+2+12*ents.length+4;const tail=[];u16(ents.length);
+    for(const e of ents){u16(e[0]);u16(e[1]);
+      if(e[1]===4){u32(1);u32(e[2]);continue;}
+      const v=e[2];u32(v.length);
+      if(v.length<=4){for(let i=0;i<4;i++)b.push(i<v.length?v[i]:0);}
+      else{u32(off);for(const x of v)tail.push(x);if(v.length&1)tail.push(0);off+=pad(v);}}
+    u32(0);for(const x of tail)b.push(x);};
+  ifd(A);ifd(E);
+  const len=2+6+b.length;
+  return new Uint8Array([0xFF,0xE1,(len>>8)&255,len&255,0x45,0x78,0x69,0x66,0,0,...b]);
+}
+async function stampJpegId(blob,o){
+  try{
+    const buf=new Uint8Array(await blob.arrayBuffer());
+    if(buf[0]!==0xFF||buf[1]!==0xD8)return blob;
+    let pos=2;if(buf[2]===0xFF&&buf[3]===0xE0)pos=4+((buf[4]<<8)|buf[5]);
+    const seg=exifSegment(o),out=new Uint8Array(buf.length+seg.length);
+    out.set(buf.subarray(0,pos),0);out.set(seg,pos);out.set(buf.subarray(pos),pos+seg.length);
+    return new Blob([out],{type:'image/jpeg'});
+  }catch(e){console.warn('EXIF id stamp skipped:',e);return blob;}
+}
+// One call for both writers (interactive crop and re-derivation): scale, identity, hash.
+async function finishJpeg(canvas,pxPerCm,meta){
+  let blob=await stampJpegScale(await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.95)),pxPerCm);
+  const uuid=uuid4();
+  const cam=String(meta.camera||'').trim(),sp=cam.indexOf(' ');
+  blob=await stampJpegId(blob,{uid:uuid.replace(/-/g,''),software:'PlatePrep '+PP_VERSION,desc:'PlatePrep crop of '+(meta.src||''),
+    make:sp>0?cam.slice(0,sp):cam,model:sp>0?cam.slice(sp+1):'',
+    dto:(meta.date&&meta.time)?(meta.date.replace(/-/g,':')+' '+meta.time):''});
+  return {blob,uuid,sha256:await sha256Hex(blob)};
+}
+
+/* ============================ iFDO (v1.2.0) ============================ */
+// image FAIR Digital Object (Schoening et al., 2022), format version 2.1.0: one file for the image
+// set, with a header of defaults and one entry per image. PlatePrep fills what it knows (campaign,
+// position, camera, geometry, file identity) and asks for the rest (people, licence, abstract,
+// where the data will be published). Fields the standard requires and that are still empty are
+// listed at the top of the file and on the Finish screen: the file is complete once they are filled.
+const IFDO_VERSION='v2.1.0';
+const IFDO_FIELDS=['ifSetName','ifContext','ifContextUri','ifProject','ifProjectUri','ifEvent','ifPlatform','ifSensor','ifPi','ifPiUri','ifCreators','ifLicense','ifLicenseUri','ifCopyright','ifAbstract','ifSetHandle','ifImgBase','ifUtc','ifUncert','ifDeployment','ifIllum'];
+const IFDO_KEEP=['ifContext','ifContextUri','ifProjectUri','ifPlatform','ifPi','ifPiUri','ifCreators','ifLicense','ifLicenseUri','ifCopyright','ifUtc','ifUncert','ifDeployment','ifIllum'];
+const LICENSES={'CC-BY':'https://creativecommons.org/licenses/by/4.0/','CC-0':'https://creativecommons.org/publicdomain/zero/1.0/'};
+let ifdoSetUuid=null,ifdoTouched={};
+function ifv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function slug(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function utcOffsetDefault(){
+  let d=new Date();const cd=cfgVal('cfgDate');if(cd){const x=new Date(cd+'T12:00:00');if(!isNaN(x))d=x;}
+  const m=-d.getTimezoneOffset(),a=Math.abs(m);
+  return (m<0?'-':'+')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
+}
+function ifdoDefaults(){
+  const items=Object.values(manifest),first=items[0]||{};
+  const exp=cfgVal('cfgExp')||first.exp||'',date=cfgVal('cfgDate')||first.date||'';
+  const cam=cameraValue('')||first.camera||'';
+  return {ifSetName:[exp,date,slug(cam),'plates'].filter(Boolean).join('_'),ifProject:exp,ifEvent:[exp,date].filter(Boolean).join(' '),
+    ifSensor:cam,ifPlatform:'hand-held camera',ifCreators:cfgVal('cfgPhotog'),ifLicense:'CC-BY',ifLicenseUri:LICENSES['CC-BY'],
+    ifUtc:utcOffsetDefault(),ifUncert:'10',ifDeployment:'experiment',ifIllum:'sunlight'};
+}
+function ifdoInit(){
+  let saved={};try{saved=JSON.parse(localStorage.getItem('plateprep_ifdo')||'{}');}catch(e){}
+  const d=ifdoDefaults();
+  for(const id of IFDO_FIELDS){const e=document.getElementById(id);if(!e||ifdoTouched[id])continue;
+    if(IFDO_KEEP.includes(id)&&saved[id]!=null&&saved[id]!=='')e.value=saved[id];
+    else if(d[id]!=null)e.value=d[id];}
+  if(!ifdoTouched.ifAbstract)document.getElementById('ifAbstract').value=ifdoAbstractDraft();
+  try{const on=localStorage.getItem('plateprep_ifdo_on');if(on!=null&&!ifdoTouched.ifEnable)document.getElementById('ifEnable').checked=on==='1';}catch(e){}
+  ifdoSync();
+}
+function ifdoRemember(){
+  const s={};for(const id of IFDO_KEEP)s[id]=document.getElementById(id).value;
+  try{localStorage.setItem('plateprep_ifdo',JSON.stringify(s));localStorage.setItem('plateprep_ifdo_on',document.getElementById('ifEnable').checked?'1':'0');}catch(e){}
+}
+function ifdoSync(){document.getElementById('ifBody').style.display=document.getElementById('ifEnable').checked?'':'none';}
+function depthMeters(){
+  const v=cfgVal('cfgDepth');const nums=(v.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(',','.')));
+  if(!nums.length)return null;
+  const mean=nums.reduce((a,b)=>a+b,0)/nums.length;
+  return mean*(document.getElementById('cfgDepthUnit').value==='cm'?0.01:1);
+}
+function ifdoAbstractDraft(){
+  const items=Object.values(manifest);if(!items.length)return '';
+  const o=opticsCfg(),sz=items[0].size,cm=items[0].plateCm||plateSizeCm();
+  const plates=new Set(items.map(m=>m.plate)).size,dates=[...new Set(items.map(m=>m.date).filter(Boolean))].sort();
+  const days=dates.length?daysSince(dates[0]):'';
+  const corr=items.some(m=>m.refrModel==='flatport')?(' and a flat-port refraction correction (refractive index '+o.n+', focal length from the field of view recorded by the camera)'):
+    (items.some(m=>m.refrModel==='radial')?' and a radial lens-distortion correction':'');
+  const where=o.medium==='air'?'in air':(o.medium?'in place, under water':'');
+  return [items.length+' rectified photograph'+(items.length>1?'s':'')+' of '+plates+' settlement plate'+(plates>1?'s':'')+' ('+cm+' x '+cm+' cm) from experiment '+(cfgVal('cfgExp')||'?')+
+    (cfgVal('cfgSite')?' at '+cfgVal('cfgSite'):'')+((cfgVal('cfgLat')&&cfgVal('cfgLon'))?' ('+cfgVal('cfgLat')+', '+cfgVal('cfgLon')+')':'')+'.',
+    'The plate'+(plates>1?'s were':' was')+' photographed '+(where?where+' ':'')+(dates.length?'on '+dates.join(', '):'')+(days!==''?' ('+days+' days after deployment)':'')+
+    (cameraValue('')?' with a '+cameraValue(''):'')+(depthValue()?', at '+depthValue()+' depth':'')+'.',
+    'Each image shows one plate, cropped from the field photograph and rectified with PlatePrep '+PP_VERSION+' by a four-corner perspective transform'+corr+
+    ', to '+sz+' x '+sz+' px ('+(+(sz/cm).toFixed(2))+' px/cm, nominal).',
+    'File names encode plate, treatment, experiment, date and sequence. The crop geometry of every image (source file, corners and correction parameters) is recorded in crop_manifest.csv, from which each crop can be re-derived.'].join(' ');
+}
+function toUtc(date,time,off){
+  const m=String(off||'').match(/^([+-])(\d{1,2}):?(\d{2})?$/);const mins=m?(m[1]==='-'?-1:1)*((+m[2])*60+(+(m[3]||0))):0;
+  const d=date.split('-').map(Number),h=(time||'12:00:00').split(':').map(Number);
+  const u=new Date(Date.UTC(d[0],d[1]-1,d[2],h[0]||0,h[1]||0,h[2]||0)-mins*60000);
+  const p=(x,n=2)=>String(x).padStart(n,'0');
+  return u.getUTCFullYear()+'-'+p(u.getUTCMonth()+1)+'-'+p(u.getUTCDate())+' '+p(u.getUTCHours())+':'+p(u.getUTCMinutes())+':'+p(u.getUTCSeconds())+'.000';
+}
+function pixelMagnitude(mPerPx){
+  const U=[['km',3],['hm',2],['dam',1],['m',0],['dm',-1],['cm',-2],['mm',-3],['µm',-6]],l=Math.log10(mPerPx);
+  let best=U[0];for(const u of U)if(Math.abs(u[1]-l)<Math.abs(best[1]-l))best=u;return best[0];
+}
+function buildIFDO(){
+  const items=Object.values(manifest);const missing=[],notes=[];
+  const need=(key,val)=>{if(val===''||val==null||(typeof val==='number'&&!isFinite(val))){missing.push(key);return false;}return true;};
+  const obj=(name,uri)=>{const o={name:name};if(uri)o.uri=uri;return o;};
+  if(!ifdoSetUuid)ifdoSetUuid=uuid4();
+  const o=opticsCfg(),off=ifv('ifUtc'),lat=parseFloat(cfgVal('cfgLat')),lon=parseFloat(cfgVal('cfgLon')),dep=depthMeters();
+  const dts=items.map(m=>toUtc(m.date||cfgVal('cfgDate')||'1970-01-01',m.srcTime,off)).sort();
+  const est=items.filter(m=>!m.srcTime).length;if(est)notes.push(est+' image(s) had no capture time in the source file: 12:00:00 local time was assumed.');
+  if(!/^[+-]\d{1,2}(:?\d{2})?$/.test(off))notes.push('Camera clock offset from UTC not given: capture times were taken as UTC.');
+  const h={};
+  h['image-set-name']=ifv('ifSetName');need('image-set-name',h['image-set-name']);
+  h['image-set-uuid']=ifdoSetUuid;
+  h['image-set-handle']=ifv('ifSetHandle');need('image-set-handle',h['image-set-handle']);
+  h['image-set-ifdo-version']=IFDO_VERSION;
+  h['image-set-local-path']='.';
+  h['image-datetime']=dts[0]||'';
+  if(need('image-latitude',lat))h['image-latitude']=lat;
+  if(need('image-longitude',lon))h['image-longitude']=lon;
+  if(o.medium==='air'&&dep==null)h['image-altitude-meters']=0;
+  else if(need('image-altitude-meters',dep))h['image-altitude-meters']=-dep;
+  h['image-coordinate-reference-system']='EPSG:4326';
+  const unc=parseFloat(ifv('ifUncert'));if(need('image-coordinate-uncertainty-meters',unc))h['image-coordinate-uncertainty-meters']=unc;
+  for(const [key,id,uid] of [['image-context','ifContext','ifContextUri'],['image-project','ifProject','ifProjectUri'],['image-event','ifEvent'],['image-platform','ifPlatform'],['image-sensor','ifSensor'],['image-pi','ifPi','ifPiUri']]){
+    h[key]=obj(ifv(id),uid?ifv(uid):'');need(key,ifv(id));}
+  h['image-creators']=ifv('ifCreators').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return obj(p[0],p[1]||'');});
+  need('image-creators',h['image-creators'].length?'x':'');
+  h['image-license']=obj(ifv('ifLicense'),ifv('ifLicenseUri'));need('image-license',ifv('ifLicense'));
+  h['image-copyright']=ifv('ifCopyright');need('image-copyright',h['image-copyright']);
+  h['image-abstract']=ifv('ifAbstract');need('image-abstract',h['image-abstract']);
+  // capture fields
+  const sz=items.length?items[0].size:S(),cm=items.length?(items[0].plateCm||plateSizeCm()):plateSizeCm();
+  h['image-acquisition']='photo';h['image-quality']='processed';h['image-deployment']=ifv('ifDeployment')||'experiment';
+  h['image-navigation']=gpsHintState==='found'?'satellite':'reconstructed';
+  h['image-illumination']=ifv('ifIllum')||'sunlight';
+  h['image-pixel-magnitude']=pixelMagnitude(cm/100/sz);
+  h['image-marine-zone']=o.medium==='air'?'atmosphere':'sea surface';
+  h['image-spectral-resolution']='rgb';h['image-capture-mode']='manual';h['image-fauna-attraction']='none';
+  h['image-area-square-meters']=+((cm/100)*(cm/100)).toFixed(6);
+  h['image-item-identification-scheme']=namePrefix()+'<plate>_T<treatment>_<experiment>_<YYYY>_<MM>_<DD>_<sequence>[_<capture: LF lab photo, LM lab mosaic>].JPG';
+  h['image-curation-protocol']='Cropped and rectified from the field photographs with PlatePrep '+PP_VERSION+' (https://doi.org/10.5281/zenodo.21959574): four plate corners placed by an operator; perspective transform to a square of '+sz+' px = '+cm+' cm'+
+    (items.some(m=>m.refrModel&&m.refrModel!=='none')?'; lens/refraction correction applied before the transform (per-image parameters under image-camera-calibration-model, which describe the SOURCE photograph)':'')+
+    '. Scale is nominal: it follows from the known plate side, not from a calibrated camera. Source file, corners and correction parameters of every image are in crop_manifest.csv.';
+  h['image-set-related-material']=[{uri:'https://doi.org/10.5281/zenodo.21959574',title:'PlatePrep',relation:'software used to prepare the images'}];
+  if(o.medium&&o.medium!=='air'&&o.lens!=='radial')h['image-camera-housing-viewport']={'viewport-type':'flat port','viewport-extra-description':'Camera photographing under water through a thin flat port close to the lens (refractive index of the water taken as '+o.n+').'};
+  const base=ifv('ifImgBase');if(!base)missing.push('image-handle (per image)');
+  const it={};
+  for(const m of items){
+    const e={'image-uuid':m.uuid||'','image-hash-sha256':m.sha256||'','image-handle':base?(base.replace(/\/+$/,'')+'/'+encodeURIComponent(m.outName)):'',
+      'image-datetime':toUtc(m.date||cfgVal('cfgDate')||'1970-01-01',m.srcTime,off)};
+    if(m.cap){e['image-marine-zone']='laboratory';}
+    const acq={'source-file':m.src,'source-width-pixels':m.natW,'source-height-pixels':m.natH,'plate':m.plate,'treatment':m.tt?('T'+m.tt):'','corner-source':m.cornerSrc||''};
+    if(m.camera)acq.camera=m.camera;
+    e['image-acquisition-settings']=acq;
+    if(m.camera&&m.camera!==ifv('ifSensor'))e['image-sensor']=obj(m.camera);
+    if(m.refrModel==='flatport')e['image-camera-calibration-model']={'calibration-model-type':'rectilinear camera behind a thin flat port (PlatePrep flat-port refraction model)',
+      'calibration-focal-length-xy-pixel':[m.fPx,m.fPx],'calibration-principal-point-xy-pixel':[m.cx,m.cy],
+      'calibration-model-extra-description':'Applies to the source photograph, not to this crop. Correction r_u = n f tan(asin(sin(atan(r_d/f))/n)) about the principal point, n = '+m.n+'; f from a diagonal field of view of '+m.fovDiagDeg+' degrees in air ('+m.fovSource+').'};
+    else if(m.refrModel==='radial')e['image-camera-calibration-model']={'calibration-model-type':'radial polynomial (PlatePrep)','calibration-principal-point-xy-pixel':[m.cx,m.cy],'calibration-distortion-coefficients':[m.k1,m.k2],
+      'calibration-model-extra-description':'Applies to the source photograph, not to this crop. r_u = r_d (1 + k1 q^2 + k2 q^4), q = r_d / half-diagonal of the source image.'};
+    if(!m.uuid||!m.sha256){if(!missing.includes('image-uuid / image-hash-sha256 (per image)'))missing.push('image-uuid / image-hash-sha256 (per image)');}
+    it[m.outName]=e;
+  }
+  return {doc:{'image-set-header':h,'image-set-items':it},missing,notes,name:(slug(h['image-set-name'])||'plateprep')+'_iFDO.yaml'};
+}
+function yamlScalar(v){if(typeof v==='number')return isFinite(v)?String(v):'null';if(typeof v==='boolean')return String(v);if(v==null)return 'null';return JSON.stringify(String(v));}
+function yamlKey(k){return /^[A-Za-z0-9_][A-Za-z0-9_.\-]*$/.test(k)?k:JSON.stringify(k);}
+function toYaml(v,ind){
+  if(Array.isArray(v)){
+    if(!v.length)return ' []\n';
+    if(v.every(x=>x===null||typeof x!=='object'))return ' ['+v.map(yamlScalar).join(', ')+']\n';
+    let s='\n';for(const x of v)s+=ind+'- '+toYaml(x,ind+'  ').replace(/^\n\s*/,'');return s;
+  }
+  if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return ' {}\n';
+    let s='\n';for(const k of ks)s+=ind+yamlKey(k)+':'+toYaml(v[k],ind+'  ');return s;}
+  return ' '+yamlScalar(v)+'\n';
+}
+function ifdoText(r){
+  const head=['# iFDO (image FAIR Digital Object) '+IFDO_VERSION+' - written by PlatePrep '+PP_VERSION+' on '+new Date().toISOString(),
+    '# Schema: https://ifdo-schema.org/schemas/v2.1.0/ifdo.json'];
+  if(r.missing.length){head.push('# INCOMPLETE - required by the standard and still to be filled before publication:');r.missing.forEach(m=>head.push('#   - '+m));}
+  r.notes.forEach(n=>head.push('# NOTE: '+n));
+  return head.join('\n')+'\nimage-set-header:'+toYaml(r.doc['image-set-header'],'  ')+'image-set-items:'+toYaml(r.doc['image-set-items'],'  ');
+}
+
 /* ============================ FINALIZAR ============================ */
-function gotoFinish(){showScreen('finish');renderFinish();}
+function gotoFinish(){showScreen('finish');ifdoInit();renderFinish();}
 function renderFinish(){
   const tb=document.getElementById('finTable');
   const rows=[
@@ -1599,6 +2224,8 @@ function renderFinish(){
     ['triage_mapping.csv',(triageUsed?files.length:0)+' — '+I18N[LANG].finRows.map],
     ['crop_manifest.csv / .json',skipCount+' — '+I18N[LANG].finRows.skipped],
     ['PlatePrep_ImageJ_scale.ijm',(+(S()/plateSizeCm()).toFixed(2))+' '+I18N[LANG].finRows.ijm],
+    ['refr_model',Object.values(manifest).filter(m=>m.refrModel&&m.refrModel!=='none').length+' — '+I18N[LANG].finRows.refr],
+    ['*_iFDO.yaml',(document.getElementById('ifEnable').checked?'1':'0')+' — '+I18N[LANG].finRows.ifdo],
   ];
   tb.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
   document.getElementById('finStat').textContent='';
@@ -1609,7 +2236,7 @@ function imagejMacro(){
   const items=Object.values(manifest);if(!items.length)return '';
   const sz=items[0].size,cm=items[0].plateCm||plateSizeCm();const ppc=sz/cm;
   const mixed=items.some(m=>m.size!==sz||(m.plateCm||cm)!==cm);
-  return ['// PlatePrep v1.1.2 — ImageJ/Fiji spatial calibration for the crops in this folder.',
+  return ['// PlatePrep '+PP_VERSION+' — ImageJ/Fiji spatial calibration for the crops in this folder.',
    '// Every crop is the plate: '+sz+' px = '+cm+' cm  ->  '+(+ppc.toFixed(3))+' px/cm.',
    '// The same density is embedded in each JPG (JFIF header) for tools that read it (Photoshop, GIMP, QGIS, Python/PIL...);',
    '// ImageJ ignores JFIF density, so run this macro once per session (Plugins > Macros > Run...) — the scale is set as Global.',
@@ -1619,13 +2246,15 @@ function imagejMacro(){
    'print("PlatePrep: scale set to '+(+ppc.toFixed(3))+' px/cm (global) — '+sz+' px = '+cm+' cm");'].filter(l=>l!==null).join('\n')+'\n';
 }
 async function writeAll(){
-  const rows=[['Name','out_name','exp','plate','treatment','date','seq','natW','natH','file_w','file_h','out_size','plate_cm','px_per_cm','x0','y0','x1','y1','x2','y2','x3','y3']];
+  const rows=[['Name','out_name','exp','plate','treatment','date','seq','natW','natH','file_w','file_h','out_size','plate_cm','px_per_cm','x0','y0','x1','y1','x2','y2','x3','y3','src',...REFR_COLS,'corner_src','camera','src_datetime','image_uuid','sha256']];
   for(const [name,m] of Object.entries(manifest)){
-    rows.push([name,m.outName,m.exp,m.plate,m.tt,m.date,m.seq,m.natW,m.natH,m.fileW??'',m.fileH??'',m.size,m.plateCm??'',m.pxPerCm??'',...m.corners.flat()]);
+    rows.push([name,m.outName,m.exp,m.plate,m.tt,m.date,m.seq,m.natW,m.natH,m.fileW??'',m.fileH??'',m.size,m.plateCm??'',m.pxPerCm??'',...m.corners.flat(),m.src||'',...refrCells(m),m.cornerSrc||'',m.camera||'',((m.srcDate||'')+' '+(m.srcTime||'')).trim(),m.uuid||'',m.sha256||'']);
   }
-  const csv=rows.map(r=>r.join(',')).join('\n');
+  const csv=rows.map(r=>r.map(csvEsc).join(',')).join('\n');
+  let ifdo=null;
+  if(document.getElementById('ifEnable').checked&&Object.keys(manifest).length){ifdoRemember();const r=buildIFDO();ifdo={name:r.name,text:ifdoText(r),missing:r.missing};}
   const ijm=imagejMacro();
-  const jstr=JSON.stringify({tool:'PlatePrep v1.1.2',generated:new Date().toISOString(),count:Object.keys(manifest).length,items:manifest},null,1);
+  const jstr=JSON.stringify({tool:'PlatePrep '+PP_VERSION,imageSetUuid:ifdoSetUuid,generated:new Date().toISOString(),count:Object.keys(manifest).length,items:manifest},null,1);
   await writeMetaCSV();
   const tri=triageUsed?triageCSV():null;
   if(outDir){
@@ -1633,11 +2262,13 @@ async function writeAll(){
     await writeText(outDir,'crop_manifest.json',jstr);
     if(ijm)await writeText(outDir,'PlatePrep_ImageJ_scale.ijm',ijm);
     if(tri)await writeText(outDir,'triage_mapping.csv',tri);
+    if(ifdo)await writeText(outDir,ifdo.name,ifdo.text);
     document.getElementById('finStat').textContent=t('finDone');
   }else if(zip){
     zip.file('crop_manifest.csv',csv);zip.file('crop_manifest.json',jstr);if(ijm)zip.file('PlatePrep_ImageJ_scale.ijm',ijm);
     zip.file('metadata_coralnet.csv',__lastCSV);
     if(tri)zip.file('triage_mapping.csv',tri);
+    if(ifdo)zip.file(ifdo.name,ifdo.text);
     const content=await zip.generateAsync({type:'blob'});
     dl(content,'plateprep_results.zip');
     document.getElementById('finStat').textContent=t('finZip');
@@ -1645,8 +2276,10 @@ async function writeAll(){
     dl(new Blob([csv],{type:'text/csv'}),'crop_manifest.csv');
     if(tri)dl(new Blob([tri],{type:'text/csv'}),'triage_mapping.csv');
     dl(new Blob([__lastCSV],{type:'text/csv'}),'metadata_coralnet.csv');
+    if(ifdo)dl(new Blob([ifdo.text],{type:'text/yaml'}),ifdo.name);
     document.getElementById('finStat').textContent=t('finZip');
   }
+  document.getElementById('ifMissing').textContent=ifdo?(ifdo.missing.length?t('ifMissingMsg')(ifdo.missing):t('ifOk')):'';
 }
 async function writeText(dir,name,txt){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(new Blob([txt]));await w.close();}
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
@@ -1666,7 +2299,8 @@ function manifestRowsFromText(name,txt){
     let j;try{j=JSON.parse(txt);}catch(e){return rows;}
     const items=j.items||j;
     for(const [k,m] of Object.entries(items)){if(!m||!m.corners)continue;
-      rows.push({outName:m.outName||k,natW:+m.natW,natH:+m.natH,size:+m.size||2000,corners:m.corners.map(p=>[+p[0],+p[1]]),src:m.src||'',exp:m.exp||'',plate:m.plate||'',tt:m.tt||'',date:m.date||'',seq:m.seq||'',manifest:name});}
+      rows.push({outName:m.outName||k,natW:+m.natW,natH:+m.natH,size:+m.size||2000,corners:m.corners.map(p=>[+p[0],+p[1]]),src:m.src||'',exp:m.exp||'',plate:m.plate||'',tt:m.tt||'',date:m.date||'',seq:m.seq||'',manifest:name,
+        refr:{model:m.refrModel||'',medium:m.medium||'',n:+m.n||0,fov:+m.fovDiagDeg||0,k1:+m.k1||0,k2:+m.k2||0},cornerSrc:m.cornerSrc||''});}
     return rows;
   }
   const lines=txt.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)return rows;
@@ -1676,7 +2310,8 @@ function manifestRowsFromText(name,txt){
     const on=g(a,'out_name')||g(a,'Name');if(!on)continue;
     const c=[];for(let k=0;k<4;k++)c.push([+g(a,'x'+k),+g(a,'y'+k)]);
     if(c.some(p=>!isFinite(p[0])||!isFinite(p[1])))continue;
-    rows.push({outName:on,natW:+g(a,'natW'),natH:+g(a,'natH'),size:+g(a,'out_size')||2000,corners:c,src:g(a,'src')||'',exp:g(a,'exp'),plate:g(a,'plate'),tt:g(a,'treatment')||g(a,'tt'),date:g(a,'date'),seq:g(a,'seq'),manifest:name});}
+    rows.push({outName:on,natW:+g(a,'natW'),natH:+g(a,'natH'),size:+g(a,'out_size')||2000,corners:c,src:g(a,'src')||'',exp:g(a,'exp'),plate:g(a,'plate'),tt:g(a,'treatment')||g(a,'tt'),date:g(a,'date'),seq:g(a,'seq'),manifest:name,
+      refr:{model:g(a,'refr_model')||'',medium:g(a,'medium')||'',n:+g(a,'n')||0,fov:+g(a,'fov_diag_deg')||0,k1:+g(a,'k1')||0,k2:+g(a,'k2')||0},cornerSrc:g(a,'corner_src')||''});}
   return rows;
 }
 async function indexDir(dir,map,depth=0){
@@ -1705,17 +2340,36 @@ function renderAudit(canvas,mesh=26){
   let so=0,no=0,sf=0,nf=0;for(let y=0;y<n-1;y++){if(on[y]){so+=prof[y];no++;}else{sf+=prof[y];nf++;}}
   return {seamRatio:(so/no)/(sf/nf),gradOn:so/no,gradOff:sf/nf};
 }
-async function rederiveRun(rows,resolver,outDirH,plateCm,log){
+// Correction to use for one re-derived row. 'manifest' reproduces what the manifest recorded (rows
+// written before v1.2 carry none); 'sea'/'fresh' apply the flat-port correction now, with the field
+// of view read from each source file (or the fallback typed in the dialog); 'none' applies nothing.
+function rdCorr(r,W,H,opt,fileFov){
+  const mode=(opt&&opt.refr)||'manifest',m=r.refr||{};
+  if(mode==='none')return {corr:null,rec:{refrModel:'none',medium:m.medium||''}};
+  let c=null,medium=m.medium||'',src='';
+  if(mode==='manifest'){
+    if(m.model==='flatport'){c=makeCorr(W,H,{model:'flatport',n:m.n,fov:m.fov});src='manifest';}
+    else if(m.model==='radial')c=makeCorr(W,H,{model:'radial',k1:m.k1,k2:m.k2});
+  }else{
+    const n=mode==='fresh'?MEDIA.fresh:MEDIA.sea,fov=fileFov||(opt&&+opt.fov)||0;medium=mode;
+    if(!(fov>1))return {error:'no-field-of-view'};
+    c=makeCorr(W,H,{model:'flatport',n,fov});src=fileFov?'file':'user';
+  }
+  if(c){c.fovSrc=src;c.medium=medium;}
+  const rec=corrRecord(c,{medium,n:c&&c.n?c.n:(m.n||'')});
+  return {corr:c,rec};
+}
+async function rederiveRun(rows,resolver,outDirH,plateCm,log,opt){
   const done={};const outRows=[];const logRows=[['out_name','manifest','status','source_file','source_w','source_h','scale_x','scale_y','note']];
   const audit=[['out_name','seam_ratio_mesh26','grad_on','grad_off']];
-  const jstr={tool:'PlatePrep v1.1.1 (re-derive)',generated:new Date().toISOString(),items:{}};
+  const jstr={tool:'PlatePrep '+PP_VERSION+' (re-derive)',generated:new Date().toISOString(),items:{}};
   let ok=0,miss=0,i=0;
   for(const r of rows){
     i++;if(done[r.outName]){logRows.push([r.outName,r.manifest,'duplicate-skipped','','','','','']);continue;}
     const f=await resolver(r);
     if(!f){miss++;logRows.push([r.outName,r.manifest,'missing-source','','','','','']);log(`${i}/${rows.length}  ✗ ${r.outName} — ${t('rdMissing')}`);continue;}
     let bm;try{bm=await readBitmap({file:f.file,name:f.name});}catch(e){logRows.push([r.outName,r.manifest,'decode-error:'+(e&&e.message||e),f.name,'','','','']);continue;}
-    let fd=lastFileDims;
+    let fd=lastFileDims;const ex=lastExif||{};
     // Guard against orientation drift: if the decoded photo's aspect ratio disagrees with the frame
     // the manifest was recorded in (natW:natH), a single scale factor would silently distort or
     // rotate the crop. This happens when the source file's EXIF orientation no longer matches what
@@ -1727,30 +2381,36 @@ async function rederiveRun(rows,resolver,outDirH,plateCm,log){
     }
     const bw=bm.width,bh=bm.height;const sx=bw/(r.natW||bw),sy=bh/(r.natH||bh);
     const o=orderPts(r.corners.map(p=>[p[0]*sx,p[1]*sy]));
+    const rc=rdCorr(r,bw,bh,opt,ex.fovDiag||null);
+    if(rc.error){if(bm.close)try{bm.close();}catch(_){}
+      miss++;logRows.push([r.outName,r.manifest,'no-field-of-view-skipped',f.name,bw,bh,'','','the source file records no field of view and none was typed']);
+      log(`${i}/${rows.length}  ⚠ ${r.outName} — ${t('needFov')}`);continue;}
     const prevBitmap=bitmap;bitmap=bm;imgW=bm.width;imgH=bm.height;
-    const cv=document.createElement('canvas');warpTo(cv,r.size,o);
+    const cv=document.createElement('canvas');warpTo(cv,r.size,o,rc.corr);
     const a=renderAudit(cv);
     const pxPerCm=r.size/plateCm;
-    const blob=await stampJpegScale(await new Promise(res=>cv.toBlob(res,'image/jpeg',0.95)),pxPerCm);
+    const fin=await finishJpeg(cv,pxPerCm,{src:f.name,camera:ex.camera||'',date:ex.date||'',time:ex.time||''});
+    const blob=fin.blob;
     const fh=await outDirH.getFileHandle(r.outName,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();
     bitmap=prevBitmap;if(bm.close)try{bm.close();}catch(e){}
     const c4=o.map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]);
-    outRows.push([r.outName,r.outName,r.exp,r.plate,r.tt,r.date,r.seq,bw,bh,fd?fd.w:bw,fd?fd.h:bh,r.size,plateCm,+pxPerCm.toFixed(3),...c4.flat(),f.name,r.natW,r.natH,+sx.toFixed(4)]);
-    jstr.items[r.outName]={outName:r.outName,corners:c4,natW:bw,natH:bh,fileW:fd?fd.w:bw,fileH:fd?fd.h:bh,size:r.size,plateCm,pxPerCm:+pxPerCm.toFixed(3),exp:r.exp,plate:r.plate,tt:r.tt,date:r.date,seq:r.seq,src:f.name,rederivedFrom:{manifest:r.manifest,natW:r.natW,natH:r.natH,scale:[+sx.toFixed(4),+sy.toFixed(4)]}};
+    const dtm=((ex.date||'')+' '+(ex.time||'')).trim();
+    outRows.push([r.outName,r.outName,r.exp,r.plate,r.tt,r.date,r.seq,bw,bh,fd?fd.w:bw,fd?fd.h:bh,r.size,plateCm,+pxPerCm.toFixed(3),...c4.flat(),f.name,r.natW,r.natH,+sx.toFixed(4),...refrCells(rc.rec),r.cornerSrc||'',ex.camera||'',dtm,fin.uuid,fin.sha256]);
+    jstr.items[r.outName]={outName:r.outName,corners:c4,natW:bw,natH:bh,fileW:fd?fd.w:bw,fileH:fd?fd.h:bh,size:r.size,plateCm,pxPerCm:+pxPerCm.toFixed(3),exp:r.exp,plate:r.plate,tt:r.tt,date:r.date,seq:r.seq,src:f.name,camera:ex.camera||'',srcDate:ex.date||'',srcTime:ex.time||'',uuid:fin.uuid,sha256:fin.sha256,cornerSrc:r.cornerSrc||'',...rc.rec,rederivedFrom:{manifest:r.manifest,natW:r.natW,natH:r.natH,scale:[+sx.toFixed(4),+sy.toFixed(4)]}};
     audit.push([r.outName,a.seamRatio.toFixed(3),a.gradOn.toFixed(3),a.gradOff.toFixed(3)]);
     logRows.push([r.outName,r.manifest,'ok',f.name,bw,bh,sx.toFixed(4),sy.toFixed(4),'']);
     done[r.outName]=true;ok++;
     if(ok%10===0||i===rows.length)log(`${i}/${rows.length}  ✓ ${ok} ok, ${miss} ${t('rdMissing')}`);
     await new Promise(res=>setTimeout(res,0));
   }
-  const hdr=['Name','out_name','exp','plate','treatment','date','seq','natW','natH','file_w','file_h','out_size','plate_cm','px_per_cm','x0','y0','x1','y1','x2','y2','x3','y3','src','rederived_from_natW','rederived_from_natH','rederive_scale'];
-  const csv=[hdr,...outRows].map(r=>r.join(',')).join('\n');
+  const hdr=['Name','out_name','exp','plate','treatment','date','seq','natW','natH','file_w','file_h','out_size','plate_cm','px_per_cm','x0','y0','x1','y1','x2','y2','x3','y3','src','rederived_from_natW','rederived_from_natH','rederive_scale',...REFR_COLS,'corner_src','camera','src_datetime','image_uuid','sha256'];
+  const csv=[hdr,...outRows].map(r=>r.map(csvEsc).join(',')).join('\n');
   jstr.count=ok;
   await writeText(outDirH,'crop_manifest.csv',csv);
   await writeText(outDirH,'crop_manifest.json',JSON.stringify(jstr,null,1));
   await writeText(outDirH,'rederive_log.csv',logRows.map(r=>r.join(',')).join('\n'));
   await writeText(outDirH,'render_audit.csv',audit.map(r=>r.join(',')).join('\n'));
-  const ijm=['// PlatePrep v1.1.2 — ImageJ/Fiji spatial calibration for the re-derived crops in this folder.',
+  const ijm=['// PlatePrep '+PP_VERSION+' — ImageJ/Fiji spatial calibration for the re-derived crops in this folder.',
     'if (nImages==0) { p = File.openDialog("Open a PlatePrep crop"); open(p); }',
     'run("Set Scale...", "distance='+(rows[0]?rows[0].size:2000)+' known='+plateCm+' unit=cm global");'].join('\n')+'\n';
   await writeText(outDirH,'PlatePrep_ImageJ_scale.ijm',ijm);
@@ -1776,7 +2436,8 @@ async function rederiveRun(rows,resolver,outDirH,plateCm,log){
     const btn=document.getElementById('rdRun');btn.disabled=true;L.textContent='';
     const plateCm=parseFloat(document.getElementById('rdPlateCm').value)||10;
     const resolver=async r=>{const f=rdFind(r);if(!f)return null;const file=await f.handles[0].getFile();return {name:f.name,file};};
-    try{const res=await rederiveRun(RD.rows,resolver,RD.out,plateCm,log);log(t('rdDone')+': '+res.ok+' ok / '+res.miss+' '+t('rdMissing')+' / '+res.total);}
+    const opt={refr:document.getElementById('rdRefr').value,fov:parseFloat(document.getElementById('rdFov').value)||0};
+    try{const res=await rederiveRun(RD.rows,resolver,RD.out,plateCm,log,opt);log(t('rdDone')+': '+res.ok+' ok / '+res.miss+' '+t('rdMissing')+' / '+res.total);}
     catch(e){log('ERRO: '+(e&&e.message||e));console.error(e);}
     btn.disabled=false;
   };
@@ -1789,6 +2450,10 @@ document.getElementById('btnUndo').onclick=undo;
 document.getElementById('btnReset').onclick=resetPts;
 document.getElementById('btnCenter').onclick=centerView;
 document.getElementById('btnRotate').onclick=rotate90;
+document.getElementById('btnEdge').onclick=()=>edgeToggle();
+['cfgMedium','cfgLensModel','cfgFovSel','cfgRefN','cfgFovVal','cfgK1','cfgK2'].forEach(id=>{const e=document.getElementById(id);e.addEventListener('change',()=>{opticsSync();if(curScreen==='crop')setPhotoCorr();});});
+IFDO_FIELDS.concat(['ifEnable']).forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',()=>{ifdoTouched[id]=true;});e.addEventListener('change',()=>{ifdoTouched[id]=true;ifdoSync();if(curScreen==='finish')renderFinish();});});
+document.getElementById('ifLicense').addEventListener('change',ev=>{const u=LICENSES[ev.target.value];if(u)document.getElementById('ifLicenseUri').value=u;});
 document.getElementById('galAll').onclick=()=>galSetAll(true);
 document.getElementById('galNone').onclick=()=>galSetAll(false);
 document.getElementById('galPrev').onclick=()=>galGo(-1);
@@ -1811,10 +2476,12 @@ let initLang='pt';
 try{const sv=localStorage.getItem('plateprep_lang');if(sv==='en'||sv==='pt')initLang=sv;
   else if((navigator.language||'').toLowerCase().indexOf('pt')!==0)initLang='en';}catch(e){}
 setLang(initLang);
+opticsRestore();
 showScreen('welcome');
 
 /* gancho de teste (injeção de arquivos sem pickers) — inofensivo em produção */
-window.__pp={stampJpegScale,jfifDensity,rederiveRun,manifestRowsFromText,renderAudit,inject:async function(list,mockOut){files=list.map((f,i)=>({...f,i}));if(mockOut)outDir=mockOut;await afterFolders();},
+window.__pp={stampJpegScale,jfifDensity,rederiveRun,manifestRowsFromText,renderAudit,readExif,gpmfScan,makeCorr,buildCorr,corrUnd,corrDis,corrLUT,warpTo,orderPts,edgeToggle,edgeClick,buildIFDO,ifdoText,exifSegment,sha256js,sha256Hex,uuid4,finishJpeg,readBitmap,setPhotoCorr,opticsCfg,gotoFinish,
+  get photoCorr(){return photoCorr;},get bitmap(){return bitmap;},set bitmap(v){bitmap=v;imgW=v.width;imgH=v.height;},get lastExif(){return lastExif;},inject:async function(list,mockOut){files=list.map((f,i)=>({...f,i}));if(mockOut)outDir=mockOut;await afterFolders();},
   get files(){return files;},get manifest(){return manifest;},get savedOrder(){return savedOrder;},
   get cortes(){return cortes;},set cortes(v){cortes=v;},triRender,applyTriage,gotoSelect,startCrop,saveNext,writeAll,
   get pts(){return pts;},set pts(v){pts=v;},updateHint,updatePreview,draw,get csv(){return __lastCSV;}};

@@ -3,6 +3,60 @@
 All notable changes to PlatePrep are documented here. Versions follow the build tag shown in the
 application header.
 
+## [1.2.0] — 2026-12-03
+
+- **Refraction correction for photographs taken under water.** A camera behind a flat port under
+  water does not image as a pinhole: magnification grows away from the image centre (pincushion
+  distortion), and rectilinear camera modes, calibrated for air, do not remove it. After four-corner
+  rectification the plate edges stay bowed and part of the crop falls outside the plate. PlatePrep
+  can now undo this before the homography. For a rectilinear camera of focal length *f* close behind
+  a thin flat port, a point at radius *r_d* from the image centre moves to
+  *r_u = n f tan(asin(sin(atan(r_d / f)) / n))*, with *n* the refractive index of the water.
+  Nothing is fitted: *f* follows from the diagonal field of view the camera records in each file
+  (GoPro GPMF `ZFOV`) or from a value typed by the operator (field of view, or 35 mm-equivalent
+  focal length); *n* is 1.34 for sea water, 1.333 for fresh water, or typed. For lenses that are
+  not rectilinear a two-term radial polynomial (*k1*, *k2*) can be entered instead. Clicked corners
+  and output pixels pass through the same correction, and the plate outline drawn over the
+  photograph follows the bowed edges.
+- **Step 1 asks for the medium.** "In air", "under water — sea water", "fresh water" or another
+  index must be chosen before going on; there is no silent default. The choice is remembered for
+  the next campaign.
+- **Corner from edges.** When a corner is hidden but the two plate edges that meet at it are
+  visible, press <kbd>E</kbd> (or the button) and click two points on each edge: the corner is
+  placed at their intersection, computed in the corrected geometry. The manifest records which
+  corners were derived this way and their edge points.
+- **iFDO export.** The Finish screen can write an iFDO file (image FAIR Digital Object, format
+  v2.1.0; Schoening et al., 2022) for the image set: `<image-set-name>_iFDO.yaml`. PlatePrep fills
+  what it knows (campaign, position, depth, camera, capture fields, per-image identity, calibration
+  of the source photograph) and asks for the rest (context, people, licence, abstract, where the
+  data will be published). Required fields still empty are listed on screen and at the top of the
+  file.
+- **File identity.** Every crop receives a random UUID, written to its EXIF (`ImageUniqueID`)
+  together with the date and camera of the source photograph and the software version, and a
+  SHA-256 of the finished file. Both are recorded in the manifest.
+- **Capture type in the file name.** Optional suffix after the sequence: none = photographed in the
+  water (every older name stays valid), `_LF` = single photograph in the laboratory, `_LM` =
+  laboratory mosaic. Pre-selected from the file's metadata, confirmed in the crop bar, and written
+  to the "Framing gear used" column of the platform table.
+- **Manifest.** New columns: `src`, `refr_model`, `medium`, `n`, `fov_diag_deg`, `fov_source`,
+  `f_px`, `cx`, `cy`, `k1`, `k2`, `corner_src`, `camera`, `src_datetime`, `image_uuid`, `sha256`.
+  Older manifests are read unchanged. Corners are now snapped to whole source pixels *before*
+  rendering, so the integer corners in the manifest reproduce the crop exactly.
+- **Re-derive mode** applies the correction recorded in each manifest, or — for manifests written
+  before v1.2 — a correction chosen in the dialog, with the field of view read from each source
+  file. This is how a dataset cropped with an earlier version is brought to the corrected geometry
+  without re-clicking a single corner.
+- The tagline no longer says "annotation-ready". Manuals rebuilt, with their source in
+  `docs/manual_src/`.
+
+Verified (headless Chromium, real GoPro HERO12 and HERO13 photographs and a synthetic photograph
+with known distortion): with "in air" the output is pixel-identical to v1.1.2; with the correction
+the crop agrees with an independent implementation to the JPEG noise floor (MAE 0.6/255, against
+3.4/255 for the uncorrected crop); a crop re-derived from its own manifest is pixel-identical to
+the interactive one; a corner placed from edges falls within 4 px of the true corner with the
+correction and 34 px without; the iFDO validates against the required fields, types and vocabularies
+of the v2.1.0 schema.
+
 ## [1.1.2] — 2026-08-16
 - Re-derive mode now **skips and flags** a crop when the source photograph's aspect ratio no longer
   matches the frame its manifest was recorded in (an EXIF-orientation drift a single scale factor

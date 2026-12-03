@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms"
-version: 1.1.2
-doi: 10.5281/zenodo.21960482
-date-released: 2026-08-16
+version: 1.2.0
+doi: 10.5281/zenodo.21959574
+date-released: 2026-12-03
 license: CC-BY-4.0
 type: software
 repository-code: "https://github.com/The-Bioe-Project/plateprep"
@@ -28,11 +28,13 @@ abstract: >-
   Single-file, bilingual (English/Portuguese) browser application that prepares
   settlement-plate campaign photographs for annotation: campaign metadata from
   EXIF/GPS with optional weather retrieval, per-plate triage, four-corner homography
-  cropping at fixed physical scale, and output of annotation-ready images, an
-  import-ready metadata table, a triage map, a crop manifest recording the four
-  source corners of every crop, and the physical scale embedded in every JPEG (JFIF
-  density) plus an ImageJ calibration macro. v1.1.0 decodes photographs at native
-  resolution and renders every pixel through the exact homography.
+  cropping at fixed physical scale, and output of rectified images, an import-ready
+  metadata table, a triage map, a crop manifest recording the four source corners and
+  the optical correction of every crop, and the physical scale embedded in every JPEG
+  (JFIF density) plus an ImageJ calibration macro. v1.2.0 corrects the refraction of
+  a flat port under water before rectification, from the field of view the camera
+  records in each file (no calibration target), places a hidden corner from the two
+  plate edges that meet at it, and exports iFDO metadata for the image set.
 keywords:
   - benthic image analysis
   - biofouling
@@ -42,6 +44,9 @@ keywords:
   - point count
   - image preprocessing
   - CoralNet
+  - underwater imaging
+  - refraction
+  - iFDO
 authors:
   - family-names: Galembeck
     given-names: Eduardo
