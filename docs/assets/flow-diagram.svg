@@ -12,7 +12,7 @@
 
   <!-- title -->
   <text x="60" y="56" font-size="26" font-weight="700" fill="#0A2F3A">PlatePrep — how the information flows</text>
-  <text x="60" y="82" font-size="15" fill="#5A6E70">From field photographs to annotation-ready imagery, entirely in the browser</text>
+  <text x="60" y="82" font-size="15" fill="#5A6E70">From field photographs to rectified, fixed-scale imagery, entirely in the browser</text>
 
   <!-- INPUT -->
   <rect x="60" y="150" width="200" height="150" rx="10" fill="#FFFFFF" stroke="#EAE4D7" stroke-width="2"/>
@@ -45,7 +45,7 @@
     <rect x="343" y="304" width="374" height="34" rx="6" fill="#12505F"/>
     <text x="359" y="326"><tspan font-weight="700" fill="#FFFFFF">3 · Selection</tspan>  choose what to crop</text>
     <rect x="343" y="346" width="374" height="34" rx="6" fill="#176578"/>
-    <text x="359" y="368"><tspan font-weight="700" fill="#FFFFFF">4 · Crop</tspan>  four corners → homography</text>
+    <text x="359" y="368"><tspan font-weight="700" fill="#FFFFFF">4 · Crop</tspan>  refraction, four corners → homography</text>
     <rect x="343" y="388" width="374" height="34" rx="6" fill="#12505F"/>
     <text x="359" y="410"><tspan font-weight="700" fill="#FFFFFF">5 · Finish</tspan>  write the output folder</text>
   </g>
@@ -72,7 +72,7 @@
 
     <rect x="827" y="344" width="289" height="46" rx="6" fill="#DCEEF2"/>
     <text x="843" y="364" font-weight="700" fill="#1B2A2C">crop_manifest.csv / .json</text>
-    <text x="843" y="382" fill="#5A6E70">the four source corners of every crop</text>
+    <text x="843" y="382" fill="#5A6E70">corners and correction of every crop</text>
 
     <rect x="827" y="398" width="289" height="34" rx="6" fill="#EFF7F9"/>
     <text x="843" y="420" font-weight="700" fill="#1B2A2C">PlatePrep_ImageJ_scale.ijm</text>
