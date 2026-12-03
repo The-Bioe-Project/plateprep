@@ -112,9 +112,9 @@ along the image border.
 
 If you use PlatePrep, please cite the archived software version:
 
-> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.21959574
+> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24799982
 
-The DOI above is the concept DOI, which always resolves to the latest version; each release has its own version DOI, listed on the Zenodo record. Machine-readable
+Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.21959574 · Machine-readable
 metadata in [`CITATION.cff`](CITATION.cff) (GitHub's *Cite this repository* button). A methods paper
 describing and validating the pipeline is under submission; this section will be updated with the
 reference.
