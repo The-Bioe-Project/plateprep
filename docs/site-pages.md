@@ -3,7 +3,7 @@
 Text published on the project's Google Sites (https://sites.google.com/unicamp.br/bioe), under
 Devices & Tools › PlatePrep and its User manual subpage. First written 2026-09-13 at v1.1.2;
 updated 2026-12-03 for v1.2.0 (text, the six screenshots of the manual, the carousel and the flow
-diagram). The screenshots are inserted by URL from `docs/assets/` (Google Sites keeps its own copy,
+diagram) and 2026-12-04 for v1.2.1 (citation, optics paragraph, two tips, screenshots). The screenshots are inserted by URL from `docs/assets/` (Google Sites keeps its own copy,
 so a new screenshot has to be re-inserted); the flow diagram is `docs/assets/flow-diagram.svg`
 pasted as embedded code.
 
@@ -34,7 +34,7 @@ images.
 ### How to cite
 
 Galembeck, E. & Schlosser, C. F. (2026). PlatePrep: browser-based preparation of settlement-plate
-imagery for annotation platforms (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24799982
+imagery for annotation platforms (v1.2.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24805955
 
 The concept DOI, https://doi.org/10.5281/zenodo.21959574, always resolves to the latest version;
 machine-readable metadata is in the repository's CITATION.cff file, behind GitHub's "Cite this
@@ -62,7 +62,7 @@ platforms, in a single five-step browser workflow: campaign metadata, per-plate 
 cropping corrected for perspective and, under water, for refraction, at fixed scale, and the
 writing of named images, tables and metadata into an output folder. The interface is bilingual —
 the PT/EN toggle sits in the header. Photos never leave your computer; the only external call is
-the optional weather lookup. This page follows the manual shipped with version 1.2.0.
+the optional weather lookup. This page follows the manual shipped with version 1.2.1.
 
 ### Before you start
 
@@ -86,13 +86,15 @@ experiment and editable for any other. One click fetches the day's weather from 
 temperature and conditions from its historical service, based on the ERA5 reanalysis; water
 temperature from its marine service); the three fields are editable and go into each image's notes.
 
-Under Optics you state where the photographs were taken — a required choice, with no default. In
-air there is no correction. Under water (sea water, fresh water or another refractive index),
+Under Optics you state where the photographs were taken — a required choice, with no default,
+asked again in every campaign. In air there is no correction. Under water (sea water, fresh water or another refractive index),
 PlatePrep corrects the refraction at the camera's flat port before rectifying the plate: the
 camera's rectilinear mode is calibrated for air and leaves the plate edges bowed. Nothing is
 fitted — the focal length comes from the field of view that GoPro cameras record in each file, or
-from a value you type. For lenses that are not rectilinear, radial coefficients k1 and k2 can be
-entered instead.
+from a value you type. The correction is for a rectilinear lens: a photograph that was not taken in
+Linear mode is not corrected and cannot be saved under water, and one whose file records no field of
+view is not cropped until a value is typed. For lenses that are not rectilinear, radial coefficients
+k1 and k2 can be entered instead.
 
 ### Step 2 — Triage (optional)
 
@@ -189,8 +191,13 @@ and writes a log and a rendering audit. It repeats the correction recorded in ea
 manifests written before v1.2, applies one chosen in the dialog, so older crops reach the corrected
 geometry without clicking a corner again.
 
-No camera field of view available — the files do not carry it (cameras other than GoPro, or edited
-copies); in step 1, type the diagonal field of view or the 35 mm-equivalent focal length.
+This file records no field of view — cameras other than GoPro, or edited copies; in step 1, type the
+diagonal field of view or the 35 mm-equivalent focal length. The typed value applies to every
+photograph of the campaign, so keep photographs from different cameras in separate campaigns.
+
+Photograph not in Linear mode — the flat-port correction does not apply to wide modes. Photograph
+plates in Linear mode; for photographs already taken, crop in air or enter radial coefficients from
+your own calibration.
 
 Checking the correction — plate edges are straight, so in a corrected crop they run along the image
 border; edges that still bow point to a wrong medium or field of view.

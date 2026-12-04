@@ -122,9 +122,9 @@ servem de conferência sem alvo: num recorte corrigido elas correm junto à bord
 
 Se usar o PlatePrep, cite a versão arquivada do software:
 
-> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.21959574
+> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24805955
 
-O DOI acima é o DOI conceitual, que sempre resolve para a versão mais recente. Metadados
+DOI conceitual (sempre resolve para a versão mais recente): https://doi.org/10.5281/zenodo.21959574 · Metadados
 legíveis por máquina em [`CITATION.cff`](CITATION.cff) (botão *Cite this repository* do GitHub). Um
 artigo de métodos descrevendo e validando o pipeline está em submissão; esta seção será atualizada
 com a referência.
