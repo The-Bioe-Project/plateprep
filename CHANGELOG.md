@@ -3,6 +3,32 @@
 All notable changes to PlatePrep are documented here. Versions follow the build tag shown in the
 application header.
 
+## [1.2.1] — 2026-12-04
+
+Three corrections to the refraction correction introduced in v1.2.0. Crops that v1.2.0 made from
+Linear-mode photographs are unchanged, pixel for pixel.
+
+- **Lens mode is checked.** GoPro cameras record the lens mode of each photograph. The flat-port
+  correction assumes a rectilinear lens, so it is now refused for a photograph that was not taken
+  in Linear mode: the crop panel says so and the crop is not saved. The operator can still crop it
+  "in air", or with a radial polynomial of their own. Step 1 reports how many photographs of the
+  campaign are in another mode. v1.2.0 read the mode and did not use it.
+- **The field of view is not inherited.** A photograph whose file records no field of view used to
+  take the value of the first file of the campaign that had one, which could belong to another
+  camera or lens mode. It now gets no correction and cannot be saved until a value is typed in
+  step 1. Step 1 lists every field of view found in the campaign and counts the files without one.
+- **The medium is asked in every campaign.** The last choice is offered beside the field ("Previous
+  campaign: … — use again") and no longer applied on its own.
+- **Manifest:** new column `lens_mode` (the GoPro mode letter, `L` for Linear). Manifests written
+  by v1.2.0 are read unchanged.
+- **Re-derive mode**, when a correction is applied now, skips source photographs that are not in
+  Linear mode and records them in `rederive_log.csv` as `lens-mode-not-linear-skipped`.
+
+Verified in headless Chromium with a GoPro HERO12 photograph, a copy of it with the lens mode
+changed to Wide, and a photograph without camera metadata: 21 checks of the three corrections and of
+re-derivation, the five test sets of v1.2.0, and identical pixels between v1.2.0 and v1.2.1 for the
+same photograph "in air" and "under water — sea water".
+
 ## [1.2.0] — 2026-12-03
 
 - **Refraction correction for photographs taken under water.** A camera behind a flat port under

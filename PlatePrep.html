@@ -171,7 +171,7 @@
     </div>
   </div>
   <span class="pill" id="counter">—</span>
-  <span class="pill" id="ver" title="build">v1.2.0 · 2026-12-03</span>
+  <span class="pill" id="ver" title="build">v1.2.1 · 2026-12-04</span>
   <span class="sp"></span>
   <span class="lab" id="outSizeWrap" style="display:none"><span data-i18n="outRes"></span>
     <select id="sizeSel" style="margin-left:5px">
@@ -306,7 +306,7 @@
       <div class="cfgcard">
         <h3 data-i18n="cfgOptics"></h3>
         <div class="cfgrow">
-          <div class="cfgf"><label data-i18n="cfgMedium"></label><select id="cfgMedium" style="min-width:230px"></select></div>
+          <div class="cfgf"><label data-i18n="cfgMedium"></label><select id="cfgMedium" style="min-width:230px"></select><span class="src" id="cfgMediumLast" style="display:none"></span></div>
           <div class="cfgf" id="cfgNWrap" style="display:none"><label data-i18n="cfgRefN"></label><input id="cfgRefN" type="number" step="0.001" min="1" max="2" value="1.34" style="width:90px"></div>
           <div class="cfgf"><label data-i18n="cfgLensModel"></label>
             <select id="cfgLensModel"><option value="rect" selected data-i18n="cfgLensRect"></option><option value="radial" data-i18n="cfgLensRadial"></option></select>
@@ -594,7 +594,7 @@ pt:{
   cfgFovLab:'Campo diagonal no ar (°)',cfgF35Lab:'Focal equiv. 35 mm (mm)',fovDetected:'do arquivo: ',fovNone:'os arquivos não trazem o campo de visão — digite um valor',
   cfgOpticsHint:'Debaixo d\'água, atrás de uma janela plana, a imagem é ampliada do centro para as bordas, e o modo Linear da câmera (calibrado no ar) não corrige isso. Com o meio informado, o PlatePrep desfaz a refração antes de retificar a placa. Nada é ajustado: a distância focal vem do campo de visão gravado no arquivo e o índice de refração é o da água. Os parâmetros ficam gravados no manifesto.',
   needMedium:'Informe o meio em que as fotos foram feitas (ar ou água).',needN:'Índice de refração inválido.',needFov:'Sem campo de visão da câmera: escolha "digitar" e informe o valor.',badK:'k1/k2 não produzem uma correção monotônica — confira os valores.',
-  optNone:(m)=>m==='air'?'óptica: no ar, sem correção':'óptica: sem correção',optErr:'⚠ óptica: sem campo de visão — a correção não pode ser aplicada',
+  optNone:(m)=>m==='air'?'óptica: no ar, sem correção':'óptica: sem correção',optErr:'⚠ óptica: este arquivo não traz o campo de visão — digite o valor na etapa 1; sem ele o recorte não é salvo',optErrMode:(m)=>'⚠ óptica: foto em modo '+m+', não Linear — a correção de janela plana não se aplica; o recorte não é salvo',needLinear:(m)=>'Foto feita em modo '+m+', não Linear: a correção de janela plana não se aplica. Na etapa 1, use "Outra: polinômio radial" com coeficientes seus, ou "No ar" para recortar sem correção.',needFovPhoto:'O arquivo desta foto não traz o campo de visão. Na etapa 1, escolha "digitar" e informe o valor.',fovDetectedN:'dos arquivos: ',fovMissingN:(n)=>n+' arquivo(s) sem esse dado (sem valor digitado, não serão recortados)',modeWarn:(n,m)=>'⚠ '+n+' foto(s) fora do modo Linear ('+m+'): a correção não se aplica a elas',medLast:'Na campanha anterior: ',medUse:'usar de novo',
   optFlat:(n,f,s)=>`óptica: refração corrigida · n = ${n} · campo ${(+f).toFixed(2)}° (${s})`,optRadial:(a,b)=>`óptica: polinômio radial k1 = ${a}, k2 = ${b}`,
   fovSrcName:{file:'deste arquivo',campaign:'de outro arquivo da campanha',user:'digitado','user-f35':'da focal digitada',manifest:'do manifesto'},
   btnEdge:'Canto por arestas (E)',edgeHint:(k)=>'Canto escondido — '+['clique um ponto sobre a 1ª aresta que chega a ele.','clique outro ponto na mesma aresta, longe do primeiro.','agora um ponto sobre a 2ª aresta.','e outro ponto na 2ª aresta.'][k]+' ('+k+'/4) · <kbd>E</kbd> cancela',
@@ -708,7 +708,7 @@ en:{
   cfgFovLab:'Diagonal field of view in air (°)',cfgF35Lab:'35 mm-equiv. focal length (mm)',fovDetected:'from file: ',fovNone:'the files do not record the field of view — type a value',
   cfgOpticsHint:'Under water, behind a flat port, the image is magnified from the centre outwards, and the camera\'s Linear mode (calibrated for air) does not correct it. Once the medium is given, PlatePrep undoes the refraction before rectifying the plate. Nothing is fitted: the focal length comes from the field of view recorded in the file and the refractive index is that of the water. The parameters are written to the manifest.',
   needMedium:'State the medium the photographs were taken in (air or water).',needN:'Invalid refractive index.',needFov:'No camera field of view available: choose "type" and enter the value.',badK:'k1/k2 do not give a monotonic correction — check the values.',
-  optNone:(m)=>m==='air'?'optics: in air, no correction':'optics: no correction',optErr:'⚠ optics: no field of view — the correction cannot be applied',
+  optNone:(m)=>m==='air'?'optics: in air, no correction':'optics: no correction',optErr:'⚠ optics: this file records no field of view — type it in step 1; without it the crop is not saved',optErrMode:(m)=>'⚠ optics: photograph in '+m+' mode, not Linear — the flat-port correction does not apply; the crop is not saved',needLinear:(m)=>'Photograph taken in '+m+' mode, not Linear: the flat-port correction does not apply. In step 1, use "Other: radial polynomial" with your own coefficients, or "In air" to crop without correction.',needFovPhoto:'The file of this photograph records no field of view. In step 1, choose "type" and enter the value.',fovDetectedN:'from the files: ',fovMissingN:(n)=>n+' file(s) without it (with no typed value, they will not be cropped)',modeWarn:(n,m)=>'⚠ '+n+' photograph(s) not in Linear mode ('+m+'): the correction does not apply to them',medLast:'Previous campaign: ',medUse:'use again',
   optFlat:(n,f,s)=>`optics: refraction corrected · n = ${n} · field of view ${(+f).toFixed(2)}° (${s})`,optRadial:(a,b)=>`optics: radial polynomial k1 = ${a}, k2 = ${b}`,
   fovSrcName:{file:'from this file',campaign:'from another file of the campaign',user:'typed','user-f35':'from the typed focal length',manifest:'from the manifest'},
   btnEdge:'Corner from edges (E)',edgeHint:(k)=>'Hidden corner — '+['click a point on the 1st edge that reaches it.','click another point on the same edge, away from the first.','now a point on the 2nd edge.','and another point on the 2nd edge.'][k]+' ('+k+'/4) · <kbd>E</kbd> cancels',
@@ -782,7 +782,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('plateprep_lang',l);}catch(e
 const DEFAULT_TREAT={1:'C',2:'A',3:'F',4:'B',5:'E',6:'D',7:'E',8:'B',9:'D',10:'A',11:'C',12:'F',13:'A',14:'D',15:'C',16:'F',17:'B',18:'E',19:'F',20:'C',21:'A',22:'E',23:'D',24:'B',25:'D',26:'F',27:'B',28:'C',29:'A',30:'E'};
 const DEFAULT_NAMES={A:'Graphite',B:'Metallic copper',C:'Titanium dioxide (anatase)',D:'Zinc oxide',E:'Copper oxide',F:'Control'};
 let PLATE_TREAT={...DEFAULT_TREAT}, TREAT_NAMES={...DEFAULT_NAMES};
-const PP_VERSION='v1.2.0';
+const PP_VERSION='v1.2.1';
 const CSV_COLS=['Name','Date','Experiment','Site','Treatment','Exposure_Days','Plate','Height (cm)','Latitude','Longitude','Depth','Camera','Photographer','Water quality','Strobes','Framing gear used','White balance card','Comments'];
 
 let inDir=null,outDir=null,zip=null;
@@ -960,7 +960,8 @@ async function afterFolders(){
   for(const f of files){
     const ex=await readExifOf(f);
     f.hora=ex.time||'';f.date=ex.date||'';f.cap=capFromExif(ex);
-    if(!detectedFov && ex.fovDiag) detectedFov=ex.fovDiag;
+    if(ex.fovDiag){if(!detectedFov)detectedFov=ex.fovDiag;const fk=ex.fovDiag.toFixed(2);fovSeen[fk]=(fovSeen[fk]||0)+1;}else fovMissing++;
+    if(ex.fovMode)modeSeen[ex.fovMode]=(modeSeen[ex.fovMode]||0)+1;
     if(!gps && ex.lat!=null) gps=[ex.lat,ex.lon];
     if(!cam && ex.camera) cam=ex.camera;
     if(!date && ex.date) date=ex.date;
@@ -1141,6 +1142,11 @@ function gpmfScan(dv,ranges){
 const MEDIA={air:1,sea:1.34,fresh:1.333};
 const HALF_DIAG_35=21.6333;              // half-diagonal of the 36 x 24 mm frame, for 35 mm-equivalent focal lengths
 let detectedFov=null;                    // first diagonal field of view found in the campaign's files
+let fovSeen={},modeSeen={},fovMissing=0; // every field of view / GoPro lens mode found, and files with none
+let lastMedium='';                       // medium of the previous campaign: offered in step 1, never applied silently
+// GoPro lens mode (GPMF 'VFOV'): only 'L' (Linear) is rectilinear, which the flat-port model assumes.
+const LENS_MODE_NAME={L:'Linear',W:'Wide',S:'SuperView',N:'Narrow',X:'HyperView'};
+function lensModeName(m){return LENS_MODE_NAME[m]||m;}
 function opticsCfg(){
   const g=id=>document.getElementById(id);
   const medium=g('cfgMedium').value;
@@ -1150,12 +1156,15 @@ function opticsCfg(){
     fovSel:g('cfgFovSel').value,fovVal:parseFloat(g('cfgFovVal').value)};
 }
 // Diagonal field of view (degrees, in air) to use for one photograph, and where it came from.
-function fovFor(perPhotoFov,o){
+function fovFor(perPhotoFov,o,campaign){
   o=o||opticsCfg();
   if(o.fovSel==='fov'){return (o.fovVal>1&&o.fovVal<179)?{fov:o.fovVal,src:'user'}:null;}
   if(o.fovSel==='f35'){return (o.fovVal>0)?{fov:2*Math.atan(HALF_DIAG_35/o.fovVal)*180/Math.PI,src:'user-f35'}:null;}
   if(perPhotoFov)return {fov:perPhotoFov,src:'file'};
-  if(detectedFov)return {fov:detectedFov,src:'campaign'};
+  // Only the step-1 check asks whether the campaign has a field of view at all. A photograph whose own
+  // file records none gets no correction (and cannot be saved) until a value is typed: the value of
+  // another file may belong to another camera or lens mode.
+  if(campaign&&detectedFov)return {fov:detectedFov,src:'campaign'};
   return null;
 }
 // Correction for a W x H working image. null = none; {model:'error'} = under water but no field of view.
@@ -1168,13 +1177,15 @@ function makeCorr(W,H,p){
   if(p.model==='flatport'&&p.n>1&&fov>1&&fov<179)return {model:'flatport',n:+p.n,fov,f:R/Math.tan(fov*Math.PI/360),R,cx,cy};
   return null;
 }
-function buildCorr(W,H,perPhotoFov){
+function buildCorr(W,H,perPhotoFov,perPhotoMode){
   const o=opticsCfg();let c=null;
   if(o.lens==='radial')c=makeCorr(W,H,{model:'radial',k1:o.k1,k2:o.k2});
   else if(o.n>1.0005){
+    // the flat-port model is for a rectilinear lens: refuse it for a file that says otherwise
+    if(perPhotoMode&&perPhotoMode!=='L')return {model:'error',reason:'mode',mode:perPhotoMode,medium:o.medium,n:o.n};
     const fv=fovFor(perPhotoFov,o);
-    if(!fv)return {model:'error',medium:o.medium,n:o.n};
-    c=makeCorr(W,H,{model:'flatport',n:o.n,fov:fv.fov});c.fovSrc=fv.src;
+    if(!fv)return {model:'error',reason:'fov',medium:o.medium,n:o.n};
+    c=makeCorr(W,H,{model:'flatport',n:o.n,fov:fv.fov});c.fovSrc=fv.src;c.fovMode=perPhotoMode||'';
   }
   if(c){c.medium=o.medium;if(c.model==='radial')c.n=o.n;}
   return c;
@@ -1210,13 +1221,13 @@ function corrDis(c,p){                   // corrected point -> raw image point
 // What goes into the manifest for one crop.
 function corrRecord(c,o){
   o=o||opticsCfg();
-  const r={refrModel:'none',medium:o.medium||'',n:isFinite(o.n)?o.n:'',fovDiagDeg:'',fovSource:'',fPx:'',cx:'',cy:'',k1:'',k2:''};
-  if(c&&c.model==='flatport'){r.refrModel='flatport';r.n=c.n;r.fovDiagDeg=+c.fov.toFixed(5);r.fovSource=c.fovSrc||'';r.fPx=+c.f.toFixed(2);r.cx=c.cx;r.cy=c.cy;}
+  const r={refrModel:'none',medium:o.medium||'',n:isFinite(o.n)?o.n:'',fovDiagDeg:'',fovSource:'',fovMode:'',fPx:'',cx:'',cy:'',k1:'',k2:''};
+  if(c&&c.model==='flatport'){r.refrModel='flatport';r.n=c.n;r.fovDiagDeg=+c.fov.toFixed(5);r.fovSource=c.fovSrc||'';r.fovMode=c.fovMode||'';r.fPx=+c.f.toFixed(2);r.cx=c.cx;r.cy=c.cy;}
   else if(c&&c.model==='radial'){r.refrModel='radial';r.k1=c.k1;r.k2=c.k2;r.cx=c.cx;r.cy=c.cy;}
   return r;
 }
-const REFR_COLS=['refr_model','medium','n','fov_diag_deg','fov_source','f_px','cx','cy','k1','k2'];
-function refrCells(m){return [m.refrModel||'none',m.medium||'',m.n??'',m.fovDiagDeg??'',m.fovSource||'',m.fPx??'',m.cx??'',m.cy??'',m.k1??'',m.k2??''];}
+const REFR_COLS=['refr_model','medium','n','fov_diag_deg','fov_source','f_px','cx','cy','k1','k2','lens_mode'];
+function refrCells(m){return [m.refrModel||'none',m.medium||'',m.n??'',m.fovDiagDeg??'',m.fovSource||'',m.fPx??'',m.cx??'',m.cy??'',m.k1??'',m.k2??'',m.fovMode||''];}
 
 // ---- step 1: optics card ----
 function opticsFill(){
@@ -1234,8 +1245,20 @@ function opticsSync(){
   g('cfgFovValWrap').style.display=(water&&o.fovSel!=='auto')?'':'none';
   g('cfgFovValLab').textContent=o.fovSel==='f35'?t('cfgF35Lab'):t('cfgFovLab');
   g('cfgKWrap').style.display=radial?'':'none';
-  g('cfgFovSrc').textContent=detectedFov?(t('fovDetected')+detectedFov.toFixed(2)+'°'):(water&&o.fovSel==='auto'?t('fovNone'):'');
-  g('cfgFovSrc').style.color=detectedFov?'var(--teal)':'var(--warn)';
+  const fk=Object.keys(fovSeen),mk=Object.keys(modeSeen),bm=mk.filter(m=>m!=='L');let ft='',bad=false;
+  if(fk.length){
+    ft=t(fk.length>1?'fovDetectedN':'fovDetected')+fk.map(v=>v+'°').join(', ')+(mk.length&&!bm.length?' · Linear':'');
+    if(fovMissing&&o.fovSel==='auto'){ft+=' · '+t('fovMissingN')(fovMissing);bad=true;}
+    if(bm.length){ft+=' · '+t('modeWarn')(bm.reduce((a,m)=>a+modeSeen[m],0),bm.map(lensModeName).join(', '));bad=true;}
+  }else if(water&&o.fovSel==='auto'){ft=t('fovNone');bad=true;}
+  g('cfgFovSrc').textContent=ft;g('cfgFovSrc').style.color=bad?'var(--warn)':'var(--teal)';
+  const ml=g('cfgMediumLast');
+  if(ml){const key={air:'medAir',sea:'medSea',fresh:'medFresh',other:'medOther'}[lastMedium],show=!o.medium&&!!key;
+    ml.style.display=show?'':'none';ml.textContent='';
+    if(show){ml.appendChild(document.createTextNode(t('medLast')+t(key)+' — '));
+      const a=document.createElement('a');a.href='#';a.textContent=t('medUse');a.style.color='var(--acc)';
+      a.onclick=(e)=>{e.preventDefault();const m=g('cfgMedium');m.value=lastMedium;m.dispatchEvent(new Event('change',{bubbles:true}));};
+      ml.appendChild(a);}}
   if(o.medium)g('cfgMedium').classList.remove('missing');
 }
 function opticsRemember(){
@@ -1245,7 +1268,8 @@ function opticsRemember(){
 function opticsRestore(){
   try{const s=JSON.parse(localStorage.getItem('plateprep_optics')||'null');if(!s)return;
     const g=id=>document.getElementById(id);
-    if(s.medium)g('cfgMedium').value=s.medium;if(s.n)g('cfgRefN').value=s.n;
+    // fix 3: the medium is not restored. It is asked in every campaign; the last one is only offered.
+    lastMedium=s.medium||'';if(s.n)g('cfgRefN').value=s.n;
     if(s.lens)g('cfgLensModel').value=s.lens;if(s.k1!=null)g('cfgK1').value=s.k1;if(s.k2!=null)g('cfgK2').value=s.k2;
   }catch(e){}
   opticsSync();
@@ -1256,12 +1280,12 @@ function opticsValidate(){
   if(!o.medium){g('cfgMedium').classList.add('missing');g('cfgMedium').focus();toast(t('needMedium'));return false;}
   if(!(o.n>=1)){g('cfgRefN').focus();toast(t('needN'));return false;}
   if(o.lens==='radial'){const c=makeCorr(1000,800,{model:'radial',k1:o.k1,k2:o.k2});if(!corrLUT(c).mono){g('cfgK1').focus();toast(t('badK'));return false;}}
-  else if(o.n>1.0005&&!fovFor(null,o)){g('cfgFovSel').focus();toast(t('needFov'));return false;}
+  else if(o.n>1.0005&&!fovFor(null,o,true)){g('cfgFovSel').focus();toast(t('needFov'));return false;}
   opticsRemember();return true;
 }
 function opticsLabel(c){
   const o=opticsCfg();
-  if(c&&c.model==='error')return t('optErr');
+  if(c&&c.model==='error')return c.reason==='mode'?t('optErrMode')(lensModeName(c.mode)):t('optErr');
   if(c&&c.model==='flatport')return t('optFlat')(c.n,c.fov,t('fovSrcName')[c.fovSrc]||c.fovSrc);
   if(c&&c.model==='radial')return t('optRadial')(c.k1,c.k2);
   return t('optNone')(o.medium);
@@ -1788,9 +1812,9 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 
 /* ============================ FLUXO DO RECORTE ============================ */
 let cropList=[];
-let photoCorr=null,photoFov=null,curSrcDate='',curSrcTime='';
+let photoCorr=null,photoFov=null,photoMode=null,curSrcDate='',curSrcTime='';
 function setPhotoCorr(){
-  photoCorr=(imgW&&imgH)?buildCorr(imgW,imgH,photoFov):null;
+  photoCorr=(imgW&&imgH)?buildCorr(imgW,imgH,photoFov,photoMode):null;
   const el=document.getElementById('curOptics');if(el)el.textContent=bitmap?opticsLabel(photoCorr):'';
   if(bitmap){updatePreview();draw();}
 }
@@ -1825,7 +1849,7 @@ async function loadCurrent(){
   }
   if(myTok!==loadToken){if(bmp&&bmp.close)try{bmp.close();}catch(e){}return;}
   bitmap=bmp;imgW=bitmap.width;imgH=bitmap.height;
-  photoFov=(lastExif&&lastExif.fovDiag)||null;curSrcDate=(lastExif&&lastExif.date)||'';curSrcTime=(lastExif&&lastExif.time)||'';
+  photoFov=(lastExif&&lastExif.fovDiag)||null;photoMode=(lastExif&&lastExif.fovMode)||null;curSrcDate=(lastExif&&lastExif.date)||'';curSrcTime=(lastExif&&lastExif.time)||'';
   setPhotoCorr();
   centerView();resetPts();draw();updateCounter();
   curCamera=(lastExif&&lastExif.camera)||'';curFileDims=lastFileDims;
@@ -1865,7 +1889,7 @@ async function saveNext(){
   if(saving)return;
   if(!bitmap){toast(t('waitLoad'));return;}
   if(pts.length!==4){toast(t('need4'));return;}
-  if(photoCorr&&photoCorr.model==='error'){toast(t('needFov'));return;}
+  if(photoCorr&&photoCorr.model==='error'){toast(photoCorr.reason==='mode'?t('needLinear')(lensModeName(photoCorr.mode)):t('needFovPhoto'));return;}
   saving=true;
   try{
     const f=cropList[idx];const sz=S();
@@ -2300,7 +2324,7 @@ function manifestRowsFromText(name,txt){
     const items=j.items||j;
     for(const [k,m] of Object.entries(items)){if(!m||!m.corners)continue;
       rows.push({outName:m.outName||k,natW:+m.natW,natH:+m.natH,size:+m.size||2000,corners:m.corners.map(p=>[+p[0],+p[1]]),src:m.src||'',exp:m.exp||'',plate:m.plate||'',tt:m.tt||'',date:m.date||'',seq:m.seq||'',manifest:name,
-        refr:{model:m.refrModel||'',medium:m.medium||'',n:+m.n||0,fov:+m.fovDiagDeg||0,k1:+m.k1||0,k2:+m.k2||0},cornerSrc:m.cornerSrc||''});}
+        refr:{model:m.refrModel||'',medium:m.medium||'',n:+m.n||0,fov:+m.fovDiagDeg||0,k1:+m.k1||0,k2:+m.k2||0,fovMode:m.fovMode||''},cornerSrc:m.cornerSrc||''});}
     return rows;
   }
   const lines=txt.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)return rows;
@@ -2311,7 +2335,7 @@ function manifestRowsFromText(name,txt){
     const c=[];for(let k=0;k<4;k++)c.push([+g(a,'x'+k),+g(a,'y'+k)]);
     if(c.some(p=>!isFinite(p[0])||!isFinite(p[1])))continue;
     rows.push({outName:on,natW:+g(a,'natW'),natH:+g(a,'natH'),size:+g(a,'out_size')||2000,corners:c,src:g(a,'src')||'',exp:g(a,'exp'),plate:g(a,'plate'),tt:g(a,'treatment')||g(a,'tt'),date:g(a,'date'),seq:g(a,'seq'),manifest:name,
-      refr:{model:g(a,'refr_model')||'',medium:g(a,'medium')||'',n:+g(a,'n')||0,fov:+g(a,'fov_diag_deg')||0,k1:+g(a,'k1')||0,k2:+g(a,'k2')||0},cornerSrc:g(a,'corner_src')||''});}
+      refr:{model:g(a,'refr_model')||'',medium:g(a,'medium')||'',n:+g(a,'n')||0,fov:+g(a,'fov_diag_deg')||0,k1:+g(a,'k1')||0,k2:+g(a,'k2')||0,fovMode:g(a,'lens_mode')||''},cornerSrc:g(a,'corner_src')||''});}
   return rows;
 }
 async function indexDir(dir,map,depth=0){
@@ -2343,17 +2367,18 @@ function renderAudit(canvas,mesh=26){
 // Correction to use for one re-derived row. 'manifest' reproduces what the manifest recorded (rows
 // written before v1.2 carry none); 'sea'/'fresh' apply the flat-port correction now, with the field
 // of view read from each source file (or the fallback typed in the dialog); 'none' applies nothing.
-function rdCorr(r,W,H,opt,fileFov){
+function rdCorr(r,W,H,opt,fileFov,fileMode){
   const mode=(opt&&opt.refr)||'manifest',m=r.refr||{};
   if(mode==='none')return {corr:null,rec:{refrModel:'none',medium:m.medium||''}};
   let c=null,medium=m.medium||'',src='';
   if(mode==='manifest'){
-    if(m.model==='flatport'){c=makeCorr(W,H,{model:'flatport',n:m.n,fov:m.fov});src='manifest';}
+    if(m.model==='flatport'){c=makeCorr(W,H,{model:'flatport',n:m.n,fov:m.fov});src='manifest';if(c)c.fovMode=m.fovMode||fileMode||'';}
     else if(m.model==='radial')c=makeCorr(W,H,{model:'radial',k1:m.k1,k2:m.k2});
   }else{
     const n=mode==='fresh'?MEDIA.fresh:MEDIA.sea,fov=fileFov||(opt&&+opt.fov)||0;medium=mode;
+    if(fileMode&&fileMode!=='L')return {error:'lens-mode-not-linear',mode:fileMode};
     if(!(fov>1))return {error:'no-field-of-view'};
-    c=makeCorr(W,H,{model:'flatport',n,fov});src=fileFov?'file':'user';
+    c=makeCorr(W,H,{model:'flatport',n,fov});src=fileFov?'file':'user';if(c)c.fovMode=fileMode||'';
   }
   if(c){c.fovSrc=src;c.medium=medium;}
   const rec=corrRecord(c,{medium,n:c&&c.n?c.n:(m.n||'')});
@@ -2381,10 +2406,11 @@ async function rederiveRun(rows,resolver,outDirH,plateCm,log,opt){
     }
     const bw=bm.width,bh=bm.height;const sx=bw/(r.natW||bw),sy=bh/(r.natH||bh);
     const o=orderPts(r.corners.map(p=>[p[0]*sx,p[1]*sy]));
-    const rc=rdCorr(r,bw,bh,opt,ex.fovDiag||null);
+    const rc=rdCorr(r,bw,bh,opt,ex.fovDiag||null,ex.fovMode||null);
     if(rc.error){if(bm.close)try{bm.close();}catch(_){}
-      miss++;logRows.push([r.outName,r.manifest,'no-field-of-view-skipped',f.name,bw,bh,'','','the source file records no field of view and none was typed']);
-      log(`${i}/${rows.length}  ⚠ ${r.outName} — ${t('needFov')}`);continue;}
+      const md=rc.error==='lens-mode-not-linear';
+      miss++;logRows.push([r.outName,r.manifest,md?'lens-mode-not-linear-skipped':'no-field-of-view-skipped',f.name,bw,bh,'','',md?('source photograph taken in GoPro lens mode '+lensModeName(rc.mode)+', not Linear: the flat-port correction does not apply'):'the source file records no field of view and none was typed']);
+      log(`${i}/${rows.length}  ⚠ ${r.outName} — ${md?t('needLinear')(lensModeName(rc.mode)):t('needFov')}`);continue;}
     const prevBitmap=bitmap;bitmap=bm;imgW=bm.width;imgH=bm.height;
     const cv=document.createElement('canvas');warpTo(cv,r.size,o,rc.corr);
     const a=renderAudit(cv);

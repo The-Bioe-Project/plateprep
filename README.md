@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/assets/banner.png" alt="PlatePrep — from field photographs to rectified settlement-plate imagery" width="100%"></p>
 
-<p align="center"><a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-176578?style=flat-square&labelColor=0A2F3A" alt="Version"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-4E9346?style=flat-square&labelColor=0A2F3A" alt="License: CC BY 4.0"></a> <a href="https://www.projetobioe.com/plateprep.html"><img src="https://img.shields.io/badge/live%20app-projetobioe.com-1E7D91?style=flat-square&labelColor=0A2F3A" alt="Live app"></a> <a href="#"><img src="https://img.shields.io/badge/interface-EN%20%2F%20PT-84BFCC?style=flat-square&labelColor=0A2F3A" alt="Bilingual"></a> <a href="https://doi.org/10.5281/zenodo.21959574"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21959574.svg" alt="DOI"></a> <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-DCEEF2?style=flat-square&labelColor=0A2F3A" alt="Cite"></a></p>
+<p align="center"><a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.1-176578?style=flat-square&labelColor=0A2F3A" alt="Version"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-4E9346?style=flat-square&labelColor=0A2F3A" alt="License: CC BY 4.0"></a> <a href="https://www.projetobioe.com/plateprep.html"><img src="https://img.shields.io/badge/live%20app-projetobioe.com-1E7D91?style=flat-square&labelColor=0A2F3A" alt="Live app"></a> <a href="#"><img src="https://img.shields.io/badge/interface-EN%20%2F%20PT-84BFCC?style=flat-square&labelColor=0A2F3A" alt="Bilingual"></a> <a href="https://doi.org/10.5281/zenodo.21959574"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21959574.svg" alt="DOI"></a> <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-DCEEF2?style=flat-square&labelColor=0A2F3A" alt="Cite"></a></p>
 
 **From field photographs to rectified, fixed-scale settlement-plate imagery — in the browser.**
 
@@ -66,7 +66,7 @@ single file statically over HTTPS — no build step, no backend.
 | `Plate##_T<letter>_<EXP>_<YYYY>_<MM>_<DD>_<seq>.JPG` | Square, fixed-scale crops, corrected for perspective and (when on) refraction (`Placa`/`Plate` prefix configurable). Self-describing, machine-parseable names; an optional suffix after the sequence marks laboratory captures (`_LF` single photograph, `_LM` mosaic). **The physical scale (px/cm) is embedded in the JPEG's JFIF header** — nothing is drawn on the image; Photoshop, GIMP, QGIS, Python/PIL etc. open the crop already calibrated. Each file carries in its EXIF a unique identifier (`ImageUniqueID`), the date and camera of the source photograph and the software version. |
 | `metadata_coralnet.csv` | One record per image with the columns CoralNet imports: `Name, Date, Experiment, Site, Treatment, Exposure_Days, Plate, Height (cm), Latitude, Longitude, Depth, Camera, Photographer, Water quality, Strobes, Framing gear used, White balance card, Comments`. `Exposure_Days` is computed from the deployment date; `Comments` carries the day's weather. |
 | `triage_mapping.csv` | Original photo → plate / treatment / sequence — a permanent record of the campaign photo log. |
-| `crop_manifest.csv` / `.json` | For every crop: the four source-image corner coordinates, working-canvas and source-file dimensions, output size, plate size and px/cm; the correction model and its parameters (`refr_model`, `medium`, `n`, `fov_diag_deg`, `fov_source`, `f_px`, `cx`, `cy`, `k1`, `k2`); how each corner was obtained (`corner_src`); camera and time of the source photograph; the crop's `image_uuid` and `sha256`. Re-derive any crop; quantify between-operator variability from the manifests alone. |
+| `crop_manifest.csv` / `.json` | For every crop: the four source-image corner coordinates, working-canvas and source-file dimensions, output size, plate size and px/cm; the correction model and its parameters (`refr_model`, `medium`, `n`, `fov_diag_deg`, `fov_source`, `f_px`, `cx`, `cy`, `k1`, `k2`, `lens_mode`); how each corner was obtained (`corner_src`); camera and time of the source photograph; the crop's `image_uuid` and `sha256`. Re-derive any crop; quantify between-operator variability from the manifests alone. |
 | `<image-set-name>_iFDO.yaml` | Optional. [iFDO](https://ifdo-schema.org) v2.1.0 metadata for the image set (Schoening et al., 2022): PlatePrep fills in campaign, position, depth, camera, capture fields, per-image identity and the calibration of the source photograph, and asks for context, people, licence and abstract. Required fields still empty are listed on screen and at the top of the file. |
 | `rederive_log.csv` / `render_audit.csv` | Written by the *Re-derive crops from a manifest* mode (welcome screen): per-crop source-resolution log and mesh-seam audit — the executable form of the manifest's reproducibility promise. The mode repeats the correction recorded in each manifest or, for manifests written before v1.2, applies one chosen in the dialog, so a dataset cropped with an earlier version reaches the corrected geometry without re-clicking a corner. |
 | `PlatePrep_ImageJ_scale.ijm` | ImageJ/Fiji macro that sets the global spatial calibration of the campaign's crops (`Set Scale… distance=<px> known=<cm> unit=cm global`). ImageJ's built-in JPEG reader ignores JFIF density, so run this once per session (*Plugins › Macros › Run…*). |
@@ -91,10 +91,12 @@ is fitted: *f* follows from the diagonal field of view that GoPro cameras record
 from a field of view or 35 mm-equivalent focal length typed by the operator. For lenses that are
 not rectilinear, a two-term radial polynomial (*k1*, *k2*) can be entered instead. Clicked corners
 and output pixels pass through the same correction, and its parameters are written to the manifest.
+The model is for a rectilinear lens: PlatePrep checks the lens mode that GoPro cameras record, and a
+photograph that was not taken in Linear mode is not corrected and not saved under water.
 Plate edges are straight, so they are a check that needs no target: in a corrected crop they run
 along the image border.
 
-## Known limitations (v1.2.0)
+## Known limitations (v1.2.1)
 
 - Assumes flat, approximately square plates. Corner marking is manual: each corner must be visible,
   or the two edges that meet at it. Plates fouled to their margins, with neither visible, cannot be
@@ -102,7 +104,9 @@ along the image border.
 - The refraction model is for a rectilinear camera close behind a thin flat port, with the optical
   axis at the image centre. Thick ports or a large gap between lens and port are not modelled; a
   well-centred dome port needs no correction (choose *In air*).
-- The field of view is read automatically from GoPro files only; for other cameras it is typed.
+- The field of view and the lens mode are read from GoPro files only. For other cameras the field of
+  view is typed, applies to every photograph of the campaign, and cannot be checked by the program;
+  keep photographs from different cameras in separate campaigns.
 - Weather data lag real time by a few days (ERA5); recent campaigns are filled in manually.
 - Crops made before v1.2.0 carry no refraction correction, and crops made before v1.1.0 were
   decoded at up to 3600 px wide and rendered through a 26 × 26 mesh (see CHANGELOG). The manifest
@@ -112,9 +116,9 @@ along the image border.
 
 If you use PlatePrep, please cite the archived software version:
 
-> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24799982
+> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.21959574
 
-Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.21959574 · Machine-readable
+The DOI above is the concept DOI, which always resolves to the latest version. Machine-readable
 metadata in [`CITATION.cff`](CITATION.cff) (GitHub's *Cite this repository* button). A methods paper
 describing and validating the pipeline is under submission; this section will be updated with the
 reference.

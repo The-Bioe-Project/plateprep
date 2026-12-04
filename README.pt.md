@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/assets/banner.png" alt="PlatePrep — das fotos de campo à imagem retificada da placa de assentamento" width="100%"></p>
 
-<p align="center"><a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-176578?style=flat-square&labelColor=0A2F3A" alt="Version"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-4E9346?style=flat-square&labelColor=0A2F3A" alt="License: CC BY 4.0"></a> <a href="https://www.projetobioe.com/plateprep.html"><img src="https://img.shields.io/badge/live%20app-projetobioe.com-1E7D91?style=flat-square&labelColor=0A2F3A" alt="Live app"></a> <a href="#"><img src="https://img.shields.io/badge/interface-EN%20%2F%20PT-84BFCC?style=flat-square&labelColor=0A2F3A" alt="Bilingual"></a> <a href="https://doi.org/10.5281/zenodo.21959574"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21959574.svg" alt="DOI"></a> <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-DCEEF2?style=flat-square&labelColor=0A2F3A" alt="Cite"></a></p>
+<p align="center"><a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.1-176578?style=flat-square&labelColor=0A2F3A" alt="Version"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-4E9346?style=flat-square&labelColor=0A2F3A" alt="License: CC BY 4.0"></a> <a href="https://www.projetobioe.com/plateprep.html"><img src="https://img.shields.io/badge/live%20app-projetobioe.com-1E7D91?style=flat-square&labelColor=0A2F3A" alt="Live app"></a> <a href="#"><img src="https://img.shields.io/badge/interface-EN%20%2F%20PT-84BFCC?style=flat-square&labelColor=0A2F3A" alt="Bilingual"></a> <a href="https://doi.org/10.5281/zenodo.21959574"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21959574.svg" alt="DOI"></a> <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-DCEEF2?style=flat-square&labelColor=0A2F3A" alt="Cite"></a></p>
 
 **Das fotos de campo à imagem retificada, em escala fixa, da placa de assentamento — no navegador.**
 
@@ -70,7 +70,7 @@ sem build, sem backend.
 | `Placa##_T<letra>_<EXP>_<AAAA>_<MM>_<DD>_<seq>.JPG` | Recortes quadrados, em escala fixa, corrigidos de perspectiva e (quando ligada) de refração (prefixo `Placa`/`Plate` configurável). Nomes autoexplicativos e parseáveis; um sufixo opcional depois da sequência marca capturas de laboratório (`_LF` foto simples, `_LM` mosaico). **A escala física (px/cm) vai embutida no cabeçalho JFIF do JPEG** — nada é desenhado sobre a imagem; Photoshop, GIMP, QGIS, Python/PIL etc. abrem o recorte já calibrado. Cada arquivo leva no EXIF um identificador único (`ImageUniqueID`), a data e a câmera da foto original e a versão do programa. |
 | `metadata_coralnet.csv` | Um registro por imagem com as colunas que o CoralNet importa: `Name, Date, Experiment, Site, Treatment, Exposure_Days, Plate, Height (cm), Latitude, Longitude, Depth, Camera, Photographer, Water quality, Strobes, Framing gear used, White balance card, Comments`. `Exposure_Days` calculado da data de instalação; `Comments` traz o clima do dia. |
 | `triage_mapping.csv` | Foto original → placa / tratamento / sequência — registro permanente do log fotográfico da campanha. |
-| `crop_manifest.csv` / `.json` | Para cada recorte: os 4 cantos na imagem-fonte, dimensões da tela de trabalho e do arquivo-fonte, tamanho da saída, tamanho da placa e px/cm; o modelo de correção e seus parâmetros (`refr_model`, `medium`, `n`, `fov_diag_deg`, `fov_source`, `f_px`, `cx`, `cy`, `k1`, `k2`); como cada canto foi obtido (`corner_src`); câmera e horário da foto original; `image_uuid` e `sha256` do recorte. Re-derive qualquer recorte; quantifique variabilidade entre operadores só com os manifestos. |
+| `crop_manifest.csv` / `.json` | Para cada recorte: os 4 cantos na imagem-fonte, dimensões da tela de trabalho e do arquivo-fonte, tamanho da saída, tamanho da placa e px/cm; o modelo de correção e seus parâmetros (`refr_model`, `medium`, `n`, `fov_diag_deg`, `fov_source`, `f_px`, `cx`, `cy`, `k1`, `k2`, `lens_mode`); como cada canto foi obtido (`corner_src`); câmera e horário da foto original; `image_uuid` e `sha256` do recorte. Re-derive qualquer recorte; quantifique variabilidade entre operadores só com os manifestos. |
 | `<nome-do-conjunto>_iFDO.yaml` | Opcional. Metadados [iFDO](https://ifdo-schema.org) v2.1.0 do conjunto de imagens (Schoening et al., 2022): o PlatePrep preenche campanha, posição, profundidade, câmera, campos de captura, identidade de cada imagem e calibração da foto original, e pede contexto, pessoas, licença e resumo. Os campos obrigatórios ainda vazios são listados na tela e no topo do arquivo. |
 | `rederive_log.csv` / `render_audit.csv` | Gravados pelo modo *Re-derivar recortes de um manifesto* (tela inicial): log de resolução-fonte por recorte e auditoria de costuras — a forma executável da promessa de reprodutibilidade do manifesto. O modo repete a correção registrada em cada manifesto ou, para manifestos anteriores à v1.2, aplica a que for escolhida na janela; assim um conjunto recortado com uma versão anterior passa para a geometria corrigida sem clicar de novo em nenhum canto. |
 | `PlatePrep_ImageJ_scale.ijm` | Macro do ImageJ/Fiji que define a calibração espacial global dos recortes da campanha (`Set Scale… distance=<px> known=<cm> unit=cm global`). O leitor JPEG do ImageJ ignora a densidade JFIF; rode uma vez por sessão (*Plugins › Macros › Run…*). |
@@ -95,10 +95,12 @@ em que *n* é o índice de refração da água (1,34 no mar, 1,333 em água doce
 ajustado: *f* sai do campo de visão diagonal que as câmeras GoPro gravam em cada arquivo, ou de um
 campo de visão ou focal equivalente 35 mm digitados. Para lentes que não são retilíneas, pode-se
 informar um polinômio radial de dois termos (*k1*, *k2*). Os cantos clicados e os pixels de saída
-passam pela mesma correção, e os parâmetros vão para o manifesto. As arestas da placa são retas e
+passam pela mesma correção, e os parâmetros vão para o manifesto. O modelo vale para lente
+retilínea: o PlatePrep confere o modo da lente que as câmeras GoPro gravam, e foto que não foi feita
+em modo Linear não é corrigida nem salva debaixo d'água. As arestas da placa são retas e
 servem de conferência sem alvo: num recorte corrigido elas correm junto à borda da imagem.
 
-## Limitações conhecidas (v1.2.0)
+## Limitações conhecidas (v1.2.1)
 
 - Pressupõe placas planas, aproximadamente quadradas. A marcação dos cantos é manual: cada canto
   precisa estar visível, ou então as duas arestas que chegam a ele. Placas incrustadas até a
@@ -107,7 +109,9 @@ servem de conferência sem alvo: num recorte corrigido elas correm junto à bord
 - O modelo de refração vale para câmera retilínea logo atrás de uma janela plana fina, com o eixo
   óptico no centro da imagem. Janelas espessas ou grande distância entre lente e janela não são
   modeladas; um domo bem centrado dispensa correção (escolha *No ar*).
-- O campo de visão só é lido automaticamente de arquivos GoPro; para outras câmeras, é digitado.
+- O campo de visão e o modo da lente só são lidos de arquivos GoPro. Para outras câmeras o campo de
+  visão é digitado, vale para todas as fotos da campanha e não pode ser conferido pelo programa;
+  fotos de câmeras diferentes devem ficar em campanhas separadas.
 - Os dados de clima atrasam alguns dias (ERA5); campanhas recentes preenchem-se à mão.
 - Recortes anteriores à v1.2.0 não têm correção de refração, e os anteriores à v1.1.0 foram
   decodificados com até 3600 px de largura e renderizados por uma malha 26 × 26 (ver CHANGELOG).
@@ -118,9 +122,9 @@ servem de conferência sem alvo: num recorte corrigido elas correm junto à bord
 
 Se usar o PlatePrep, cite a versão arquivada do software:
 
-> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24799982
+> Galembeck, E. & Schlosser, C. F. (2026). *PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms* (v1.2.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.21959574
 
-DOI conceitual (sempre resolve para a versão mais recente): https://doi.org/10.5281/zenodo.21959574 · Metadados
+O DOI acima é o DOI conceitual, que sempre resolve para a versão mais recente. Metadados
 legíveis por máquina em [`CITATION.cff`](CITATION.cff) (botão *Cite this repository* do GitHub). Um
 artigo de métodos descrevendo e validando o pipeline está em submissão; esta seção será atualizada
 com a referência.

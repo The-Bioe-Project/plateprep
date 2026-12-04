@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "PlatePrep: browser-based preparation of settlement-plate imagery for annotation platforms"
-version: 1.2.0
-doi: 10.5281/zenodo.24799982
-date-released: 2026-12-03
+version: 1.2.1
+doi: 10.5281/zenodo.21959574
+date-released: 2026-12-04
 license: CC-BY-4.0
 type: software
 repository-code: "https://github.com/The-Bioe-Project/plateprep"
@@ -37,7 +37,8 @@ abstract: >-
   (JFIF density) plus an ImageJ calibration macro. v1.2.0 corrects the refraction of
   a flat port under water before rectification, from the field of view the camera
   records in each file (no calibration target), places a hidden corner from the two
-  plate edges that meet at it, and exports iFDO metadata for the image set.
+  plate edges that meet at it, and exports iFDO metadata for the image set. v1.2.1
+  refuses the correction for photographs not taken in a rectilinear (Linear) lens mode.
 keywords:
   - benthic image analysis
   - biofouling
